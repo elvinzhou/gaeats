@@ -1,6 +1,10 @@
 name: Transient Parking Sync — Collect Results
 
 on:
+  schedule:
+    # Daily at 09:00 UTC — well after the prior day's 01:00 UTC submit, giving
+    # the Gemini batch (~24h target turnaround) time to finish.
+    - cron: "0 9 * * *"
   workflow_dispatch:
     inputs:
       job_id:
