@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Airport: 'Airport',
+  TransientSyncJob: 'TransientSyncJob',
   Poi: 'Poi',
   AirportPoi: 'AirportPoi',
   AirportAccessFact: 'AirportAccessFact',
@@ -59,7 +60,8 @@ export const ModelName = {
   PilotReview: 'PilotReview',
   PilotAccessReport: 'PilotAccessReport',
   AirportFuelCache: 'AirportFuelCache',
-  ListingClaim: 'ListingClaim'
+  ListingClaim: 'ListingClaim',
+  AirportFbo: 'AirportFbo'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -150,6 +152,9 @@ export const AirportScalarFieldEnum = {
   annualOpsDate: 'annualOpsDate',
   contractFuel: 'contractFuel',
   storageFacilities: 'storageFacilities',
+  transientStorageHangar: 'transientStorageHangar',
+  transientStorageTiedown: 'transientStorageTiedown',
+  transientStorageBuoy: 'transientStorageBuoy',
   otherServices: 'otherServices',
   windIndicator: 'windIndicator',
   minOperationalNetwork: 'minOperationalNetwork',
@@ -160,9 +165,12 @@ export const AirportScalarFieldEnum = {
   fboName: 'fboName',
   fboPhone: 'fboPhone',
   fboWebsite: 'fboWebsite',
+  websiteUrl: 'websiteUrl',
+  transientParkingNotes: 'transientParkingNotes',
+  transientParkingSource: 'transientParkingSource',
+  transientParkingConfidence: 'transientParkingConfidence',
+  transientParkingLastSyncAt: 'transientParkingLastSyncAt',
   notes: 'notes',
-  rampLatitude: 'rampLatitude',
-  rampLongitude: 'rampLongitude',
   lastVerifiedAt: 'lastVerifiedAt',
   lastPoiSyncAt: 'lastPoiSyncAt',
   nextPoiSyncAt: 'nextPoiSyncAt',
@@ -172,6 +180,19 @@ export const AirportScalarFieldEnum = {
 } as const
 
 export type AirportScalarFieldEnum = (typeof AirportScalarFieldEnum)[keyof typeof AirportScalarFieldEnum]
+
+
+export const TransientSyncJobScalarFieldEnum = {
+  id: 'id',
+  geminiJobName: 'geminiJobName',
+  kind: 'kind',
+  status: 'status',
+  airportsJson: 'airportsJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TransientSyncJobScalarFieldEnum = (typeof TransientSyncJobScalarFieldEnum)[keyof typeof TransientSyncJobScalarFieldEnum]
 
 
 export const PoiScalarFieldEnum = {
@@ -220,6 +241,8 @@ export const AirportPoiScalarFieldEnum = {
   needsCrewCar: 'needsCrewCar',
   needsRideshare: 'needsRideshare',
   accessSummary: 'accessSummary',
+  pilotRecommended: 'pilotRecommended',
+  recommendationNote: 'recommendationNote',
   lastCalculatedAt: 'lastCalculatedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -328,6 +351,21 @@ export const ListingClaimScalarFieldEnum = {
 } as const
 
 export type ListingClaimScalarFieldEnum = (typeof ListingClaimScalarFieldEnum)[keyof typeof ListingClaimScalarFieldEnum]
+
+
+export const AirportFboScalarFieldEnum = {
+  id: 'id',
+  airportId: 'airportId',
+  name: 'name',
+  placeId: 'placeId',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  source: 'source',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AirportFboScalarFieldEnum = (typeof AirportFboScalarFieldEnum)[keyof typeof AirportFboScalarFieldEnum]
 
 
 export const SortOrder = {

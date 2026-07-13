@@ -35,7 +35,10 @@ const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 const prisma = createScriptPrisma();
 
 try {
-  const where = jobId ? { id: jobId, status: "PENDING" } : { status: "PENDING" };
+  // Only this pipeline's jobs — POI recommendation batches share the table.
+  const where = jobId
+    ? { id: jobId, status: "PENDING", kind: "TRANSIENT" }
+    : { status: "PENDING", kind: "TRANSIENT" };
   const jobs = await prisma.transientSyncJob.findMany({ where, orderBy: { createdAt: "asc" } });
 
   if (jobs.length === 0) {

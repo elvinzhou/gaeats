@@ -385,6 +385,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Airport: 'Airport',
+  TransientSyncJob: 'TransientSyncJob',
   Poi: 'Poi',
   AirportPoi: 'AirportPoi',
   AirportAccessFact: 'AirportAccessFact',
@@ -392,7 +393,8 @@ export const ModelName = {
   PilotReview: 'PilotReview',
   PilotAccessReport: 'PilotAccessReport',
   AirportFuelCache: 'AirportFuelCache',
-  ListingClaim: 'ListingClaim'
+  ListingClaim: 'ListingClaim',
+  AirportFbo: 'AirportFbo'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -408,7 +410,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "airport" | "poi" | "airportPoi" | "airportAccessFact" | "poiAccessFact" | "pilotReview" | "pilotAccessReport" | "airportFuelCache" | "listingClaim"
+    modelProps: "airport" | "transientSyncJob" | "poi" | "airportPoi" | "airportAccessFact" | "poiAccessFact" | "pilotReview" | "pilotAccessReport" | "airportFuelCache" | "listingClaim" | "airportFbo"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -436,6 +438,18 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.AirportFindManyArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportPayload>[]
         }
+        create: {
+          args: Prisma.AirportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportPayload>
+        }
+        createMany: {
+          args: Prisma.AirportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AirportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportPayload>[]
+        }
         delete: {
           args: Prisma.AirportDeleteArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportPayload>
@@ -456,6 +470,10 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.AirportUpdateManyAndReturnArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportPayload>[]
         }
+        upsert: {
+          args: Prisma.AirportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportPayload>
+        }
         aggregate: {
           args: Prisma.AirportAggregateArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.AggregateAirport>
@@ -467,6 +485,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.AirportCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.AirportCountAggregateOutputType> | number
+        }
+      }
+    }
+    TransientSyncJob: {
+      payload: Prisma.$TransientSyncJobPayload<ExtArgs>
+      fields: Prisma.TransientSyncJobFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TransientSyncJobFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransientSyncJobPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TransientSyncJobFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransientSyncJobPayload>
+        }
+        findFirst: {
+          args: Prisma.TransientSyncJobFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransientSyncJobPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TransientSyncJobFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransientSyncJobPayload>
+        }
+        findMany: {
+          args: Prisma.TransientSyncJobFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransientSyncJobPayload>[]
+        }
+        create: {
+          args: Prisma.TransientSyncJobCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransientSyncJobPayload>
+        }
+        createMany: {
+          args: Prisma.TransientSyncJobCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TransientSyncJobCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransientSyncJobPayload>[]
+        }
+        delete: {
+          args: Prisma.TransientSyncJobDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransientSyncJobPayload>
+        }
+        update: {
+          args: Prisma.TransientSyncJobUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransientSyncJobPayload>
+        }
+        deleteMany: {
+          args: Prisma.TransientSyncJobDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TransientSyncJobUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TransientSyncJobUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransientSyncJobPayload>[]
+        }
+        upsert: {
+          args: Prisma.TransientSyncJobUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransientSyncJobPayload>
+        }
+        aggregate: {
+          args: Prisma.TransientSyncJobAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTransientSyncJob>
+        }
+        groupBy: {
+          args: Prisma.TransientSyncJobGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TransientSyncJobGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TransientSyncJobCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TransientSyncJobCountAggregateOutputType> | number
         }
       }
     }
@@ -1046,6 +1138,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AirportFbo: {
+      payload: Prisma.$AirportFboPayload<ExtArgs>
+      fields: Prisma.AirportFboFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AirportFboFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportFboPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AirportFboFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportFboPayload>
+        }
+        findFirst: {
+          args: Prisma.AirportFboFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportFboPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AirportFboFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportFboPayload>
+        }
+        findMany: {
+          args: Prisma.AirportFboFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportFboPayload>[]
+        }
+        create: {
+          args: Prisma.AirportFboCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportFboPayload>
+        }
+        createMany: {
+          args: Prisma.AirportFboCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AirportFboCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportFboPayload>[]
+        }
+        delete: {
+          args: Prisma.AirportFboDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportFboPayload>
+        }
+        update: {
+          args: Prisma.AirportFboUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportFboPayload>
+        }
+        deleteMany: {
+          args: Prisma.AirportFboDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AirportFboUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AirportFboUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportFboPayload>[]
+        }
+        upsert: {
+          args: Prisma.AirportFboUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AirportFboPayload>
+        }
+        aggregate: {
+          args: Prisma.AirportFboAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAirportFbo>
+        }
+        groupBy: {
+          args: Prisma.AirportFboGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AirportFboGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AirportFboCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AirportFboCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1157,6 +1323,9 @@ export const AirportScalarFieldEnum = {
   annualOpsDate: 'annualOpsDate',
   contractFuel: 'contractFuel',
   storageFacilities: 'storageFacilities',
+  transientStorageHangar: 'transientStorageHangar',
+  transientStorageTiedown: 'transientStorageTiedown',
+  transientStorageBuoy: 'transientStorageBuoy',
   otherServices: 'otherServices',
   windIndicator: 'windIndicator',
   minOperationalNetwork: 'minOperationalNetwork',
@@ -1167,9 +1336,12 @@ export const AirportScalarFieldEnum = {
   fboName: 'fboName',
   fboPhone: 'fboPhone',
   fboWebsite: 'fboWebsite',
+  websiteUrl: 'websiteUrl',
+  transientParkingNotes: 'transientParkingNotes',
+  transientParkingSource: 'transientParkingSource',
+  transientParkingConfidence: 'transientParkingConfidence',
+  transientParkingLastSyncAt: 'transientParkingLastSyncAt',
   notes: 'notes',
-  rampLatitude: 'rampLatitude',
-  rampLongitude: 'rampLongitude',
   lastVerifiedAt: 'lastVerifiedAt',
   lastPoiSyncAt: 'lastPoiSyncAt',
   nextPoiSyncAt: 'nextPoiSyncAt',
@@ -1179,6 +1351,19 @@ export const AirportScalarFieldEnum = {
 } as const
 
 export type AirportScalarFieldEnum = (typeof AirportScalarFieldEnum)[keyof typeof AirportScalarFieldEnum]
+
+
+export const TransientSyncJobScalarFieldEnum = {
+  id: 'id',
+  geminiJobName: 'geminiJobName',
+  kind: 'kind',
+  status: 'status',
+  airportsJson: 'airportsJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TransientSyncJobScalarFieldEnum = (typeof TransientSyncJobScalarFieldEnum)[keyof typeof TransientSyncJobScalarFieldEnum]
 
 
 export const PoiScalarFieldEnum = {
@@ -1227,6 +1412,8 @@ export const AirportPoiScalarFieldEnum = {
   needsCrewCar: 'needsCrewCar',
   needsRideshare: 'needsRideshare',
   accessSummary: 'accessSummary',
+  pilotRecommended: 'pilotRecommended',
+  recommendationNote: 'recommendationNote',
   lastCalculatedAt: 'lastCalculatedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1335,6 +1522,21 @@ export const ListingClaimScalarFieldEnum = {
 } as const
 
 export type ListingClaimScalarFieldEnum = (typeof ListingClaimScalarFieldEnum)[keyof typeof ListingClaimScalarFieldEnum]
+
+
+export const AirportFboScalarFieldEnum = {
+  id: 'id',
+  airportId: 'airportId',
+  name: 'name',
+  placeId: 'placeId',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  source: 'source',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AirportFboScalarFieldEnum = (typeof AirportFboScalarFieldEnum)[keyof typeof AirportFboScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1462,6 +1664,13 @@ export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMode
 
 
 /**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'ExternalSource'
  */
 export type EnumExternalSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExternalSource'>
@@ -1500,13 +1709,6 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -1703,6 +1905,7 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   airport?: Prisma.AirportOmit
+  transientSyncJob?: Prisma.TransientSyncJobOmit
   poi?: Prisma.PoiOmit
   airportPoi?: Prisma.AirportPoiOmit
   airportAccessFact?: Prisma.AirportAccessFactOmit
@@ -1711,6 +1914,7 @@ export type GlobalOmitConfig = {
   pilotAccessReport?: Prisma.PilotAccessReportOmit
   airportFuelCache?: Prisma.AirportFuelCacheOmit
   listingClaim?: Prisma.ListingClaimOmit
+  airportFbo?: Prisma.AirportFboOmit
 }
 
 /* Types for Logging */

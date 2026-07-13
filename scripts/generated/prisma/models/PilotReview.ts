@@ -512,6 +512,20 @@ export type PilotReviewSumOrderByAggregateInput = {
   rating?: Prisma.SortOrder
 }
 
+export type PilotReviewCreateNestedManyWithoutAirportInput = {
+  create?: Prisma.XOR<Prisma.PilotReviewCreateWithoutAirportInput, Prisma.PilotReviewUncheckedCreateWithoutAirportInput> | Prisma.PilotReviewCreateWithoutAirportInput[] | Prisma.PilotReviewUncheckedCreateWithoutAirportInput[]
+  connectOrCreate?: Prisma.PilotReviewCreateOrConnectWithoutAirportInput | Prisma.PilotReviewCreateOrConnectWithoutAirportInput[]
+  createMany?: Prisma.PilotReviewCreateManyAirportInputEnvelope
+  connect?: Prisma.PilotReviewWhereUniqueInput | Prisma.PilotReviewWhereUniqueInput[]
+}
+
+export type PilotReviewUncheckedCreateNestedManyWithoutAirportInput = {
+  create?: Prisma.XOR<Prisma.PilotReviewCreateWithoutAirportInput, Prisma.PilotReviewUncheckedCreateWithoutAirportInput> | Prisma.PilotReviewCreateWithoutAirportInput[] | Prisma.PilotReviewUncheckedCreateWithoutAirportInput[]
+  connectOrCreate?: Prisma.PilotReviewCreateOrConnectWithoutAirportInput | Prisma.PilotReviewCreateOrConnectWithoutAirportInput[]
+  createMany?: Prisma.PilotReviewCreateManyAirportInputEnvelope
+  connect?: Prisma.PilotReviewWhereUniqueInput | Prisma.PilotReviewWhereUniqueInput[]
+}
+
 export type PilotReviewUpdateManyWithoutAirportNestedInput = {
   create?: Prisma.XOR<Prisma.PilotReviewCreateWithoutAirportInput, Prisma.PilotReviewUncheckedCreateWithoutAirportInput> | Prisma.PilotReviewCreateWithoutAirportInput[] | Prisma.PilotReviewUncheckedCreateWithoutAirportInput[]
   connectOrCreate?: Prisma.PilotReviewCreateOrConnectWithoutAirportInput | Prisma.PilotReviewCreateOrConnectWithoutAirportInput[]
@@ -611,15 +625,15 @@ export type PilotReviewCreateOrConnectWithoutAirportInput = {
   create: Prisma.XOR<Prisma.PilotReviewCreateWithoutAirportInput, Prisma.PilotReviewUncheckedCreateWithoutAirportInput>
 }
 
+export type PilotReviewCreateManyAirportInputEnvelope = {
+  data: Prisma.PilotReviewCreateManyAirportInput | Prisma.PilotReviewCreateManyAirportInput[]
+  skipDuplicates?: boolean
+}
+
 export type PilotReviewUpsertWithWhereUniqueWithoutAirportInput = {
   where: Prisma.PilotReviewWhereUniqueInput
   update: Prisma.XOR<Prisma.PilotReviewUpdateWithoutAirportInput, Prisma.PilotReviewUncheckedUpdateWithoutAirportInput>
   create: Prisma.XOR<Prisma.PilotReviewCreateWithoutAirportInput, Prisma.PilotReviewUncheckedCreateWithoutAirportInput>
-}
-
-export type PilotReviewCreateManyAirportInputEnvelope = {
-  data: Prisma.PilotReviewCreateManyAirportInput | Prisma.PilotReviewCreateManyAirportInput[]
-  skipDuplicates?: boolean
 }
 
 export type PilotReviewUpdateWithWhereUniqueWithoutAirportInput = {
@@ -700,6 +714,19 @@ export type PilotReviewUpdateManyWithWhereWithoutPoiInput = {
   data: Prisma.XOR<Prisma.PilotReviewUpdateManyMutationInput, Prisma.PilotReviewUncheckedUpdateManyWithoutPoiInput>
 }
 
+export type PilotReviewCreateManyAirportInput = {
+  id?: number
+  poiId: number
+  rating: number
+  title?: string | null
+  body?: string | null
+  tags?: Prisma.PilotReviewCreatetagsInput | string[]
+  visitedAt?: Date | string | null
+  moderationStatus?: $Enums.ModerationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
 export type PilotReviewUpdateWithoutAirportInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -723,19 +750,6 @@ export type PilotReviewUncheckedUpdateWithoutAirportInput = {
   moderationStatus?: Prisma.EnumModerationStatusFieldUpdateOperationsInput | $Enums.ModerationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type PilotReviewCreateManyAirportInput = {
-  id?: number
-  poiId: number
-  rating: number
-  title?: string | null
-  body?: string | null
-  tags?: Prisma.PilotReviewCreatetagsInput | string[]
-  visitedAt?: Date | string | null
-  moderationStatus?: $Enums.ModerationStatus
-  createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type PilotReviewUncheckedUpdateManyWithoutAirportInput = {

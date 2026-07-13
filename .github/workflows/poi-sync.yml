@@ -1,9 +1,9 @@
-name: POI Sync
+name: POI Sync (Places fallback)
 
+# Manual-only since the Gemini POI recommendations pipeline
+# (poi-recommendations-submit.yml) took over the daily schedule. Use this for
+# one-off Places-first syncs, e.g. seeding a specific airport.
 on:
-  schedule:
-    # Daily at 03:00 UTC
-    - cron: "0 3 * * *"
   workflow_dispatch:
     inputs:
       type:
@@ -20,9 +20,11 @@ on:
         required: false
         default: ""
       limit:
+        # Keep the daily default small: ~25 airports/type keeps the Places
+        # refresh and Distance Matrix usage inside their monthly free tiers.
         description: "Max airports to process per type"
         required: false
-        default: "100"
+        default: "25"
       dry_run:
         description: "Dry run (log without writing to DB)"
         required: false
@@ -50,7 +52,7 @@ jobs:
       - name: Sync RESTAURANT POIs
         if: ${{ !inputs.type || inputs.type == 'RESTAURANT' }}
         run: |
-          ARGS="--type=RESTAURANT --limit=${{ inputs.limit || '100' }}"
+          ARGS="--type=RESTAURANT --limit=${{ inputs.limit || '25' }}"
           if [ -n "${{ inputs.airport }}" ]; then ARGS="$ARGS --airport=${{ inputs.airport }}"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           node scripts/sync-google-pois.js $ARGS
@@ -61,7 +63,7 @@ jobs:
       - name: Sync ATTRACTION POIs
         if: ${{ !inputs.type || inputs.type == 'ATTRACTION' }}
         run: |
-          ARGS="--type=ATTRACTION --limit=${{ inputs.limit || '100' }}"
+          ARGS="--type=ATTRACTION --limit=${{ inputs.limit || '25' }}"
           if [ -n "${{ inputs.airport }}" ]; then ARGS="$ARGS --airport=${{ inputs.airport }}"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           node scripts/sync-google-pois.js $ARGS

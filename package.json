@@ -12,6 +12,8 @@
     "postinstall": "pnpm run cf-typegen && prisma generate",
     "preview": "pnpm run build && vite preview",
     "sync:google-pois": "node --experimental-transform-types scripts/sync-google-pois.js",
+    "sync:poi-recs-collect": "node --experimental-transform-types scripts/sync-poi-recommendations-collect.js",
+    "sync:poi-recs-submit": "node --experimental-transform-types scripts/sync-poi-recommendations-submit.js",
     "sync:mvp": "node --experimental-transform-types scripts/sync-mvp.js",
     "test": "vitest",
     "test:ui": "vitest --ui",

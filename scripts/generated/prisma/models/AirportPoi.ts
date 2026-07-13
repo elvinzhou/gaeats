@@ -68,6 +68,8 @@ export type AirportPoiMinAggregateOutputType = {
   needsCrewCar: boolean | null
   needsRideshare: boolean | null
   accessSummary: string | null
+  pilotRecommended: boolean | null
+  recommendationNote: string | null
   lastCalculatedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -88,6 +90,8 @@ export type AirportPoiMaxAggregateOutputType = {
   needsCrewCar: boolean | null
   needsRideshare: boolean | null
   accessSummary: string | null
+  pilotRecommended: boolean | null
+  recommendationNote: string | null
   lastCalculatedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -108,6 +112,8 @@ export type AirportPoiCountAggregateOutputType = {
   needsCrewCar: number
   needsRideshare: number
   accessSummary: number
+  pilotRecommended: number
+  recommendationNote: number
   lastCalculatedAt: number
   createdAt: number
   updatedAt: number
@@ -154,6 +160,8 @@ export type AirportPoiMinAggregateInputType = {
   needsCrewCar?: true
   needsRideshare?: true
   accessSummary?: true
+  pilotRecommended?: true
+  recommendationNote?: true
   lastCalculatedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -174,6 +182,8 @@ export type AirportPoiMaxAggregateInputType = {
   needsCrewCar?: true
   needsRideshare?: true
   accessSummary?: true
+  pilotRecommended?: true
+  recommendationNote?: true
   lastCalculatedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -194,6 +204,8 @@ export type AirportPoiCountAggregateInputType = {
   needsCrewCar?: true
   needsRideshare?: true
   accessSummary?: true
+  pilotRecommended?: true
+  recommendationNote?: true
   lastCalculatedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -301,6 +313,8 @@ export type AirportPoiGroupByOutputType = {
   needsCrewCar: boolean | null
   needsRideshare: boolean | null
   accessSummary: string | null
+  pilotRecommended: boolean | null
+  recommendationNote: string | null
   lastCalculatedAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -344,6 +358,8 @@ export type AirportPoiWhereInput = {
   needsCrewCar?: Prisma.BoolNullableFilter<"AirportPoi"> | boolean | null
   needsRideshare?: Prisma.BoolNullableFilter<"AirportPoi"> | boolean | null
   accessSummary?: Prisma.StringNullableFilter<"AirportPoi"> | string | null
+  pilotRecommended?: Prisma.BoolNullableFilter<"AirportPoi"> | boolean | null
+  recommendationNote?: Prisma.StringNullableFilter<"AirportPoi"> | string | null
   lastCalculatedAt?: Prisma.DateTimeNullableFilter<"AirportPoi"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"AirportPoi"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AirportPoi"> | Date | string
@@ -366,6 +382,8 @@ export type AirportPoiOrderByWithRelationInput = {
   needsCrewCar?: Prisma.SortOrderInput | Prisma.SortOrder
   needsRideshare?: Prisma.SortOrderInput | Prisma.SortOrder
   accessSummary?: Prisma.SortOrderInput | Prisma.SortOrder
+  pilotRecommended?: Prisma.SortOrderInput | Prisma.SortOrder
+  recommendationNote?: Prisma.SortOrderInput | Prisma.SortOrder
   lastCalculatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -392,6 +410,8 @@ export type AirportPoiWhereUniqueInput = Prisma.AtLeast<{
   needsCrewCar?: Prisma.BoolNullableFilter<"AirportPoi"> | boolean | null
   needsRideshare?: Prisma.BoolNullableFilter<"AirportPoi"> | boolean | null
   accessSummary?: Prisma.StringNullableFilter<"AirportPoi"> | string | null
+  pilotRecommended?: Prisma.BoolNullableFilter<"AirportPoi"> | boolean | null
+  recommendationNote?: Prisma.StringNullableFilter<"AirportPoi"> | string | null
   lastCalculatedAt?: Prisma.DateTimeNullableFilter<"AirportPoi"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"AirportPoi"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AirportPoi"> | Date | string
@@ -414,6 +434,8 @@ export type AirportPoiOrderByWithAggregationInput = {
   needsCrewCar?: Prisma.SortOrderInput | Prisma.SortOrder
   needsRideshare?: Prisma.SortOrderInput | Prisma.SortOrder
   accessSummary?: Prisma.SortOrderInput | Prisma.SortOrder
+  pilotRecommended?: Prisma.SortOrderInput | Prisma.SortOrder
+  recommendationNote?: Prisma.SortOrderInput | Prisma.SortOrder
   lastCalculatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -442,6 +464,8 @@ export type AirportPoiScalarWhereWithAggregatesInput = {
   needsCrewCar?: Prisma.BoolNullableWithAggregatesFilter<"AirportPoi"> | boolean | null
   needsRideshare?: Prisma.BoolNullableWithAggregatesFilter<"AirportPoi"> | boolean | null
   accessSummary?: Prisma.StringNullableWithAggregatesFilter<"AirportPoi"> | string | null
+  pilotRecommended?: Prisma.BoolNullableWithAggregatesFilter<"AirportPoi"> | boolean | null
+  recommendationNote?: Prisma.StringNullableWithAggregatesFilter<"AirportPoi"> | string | null
   lastCalculatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AirportPoi"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AirportPoi"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AirportPoi"> | Date | string
@@ -459,6 +483,8 @@ export type AirportPoiCreateInput = {
   needsCrewCar?: boolean | null
   needsRideshare?: boolean | null
   accessSummary?: string | null
+  pilotRecommended?: boolean | null
+  recommendationNote?: string | null
   lastCalculatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -481,6 +507,8 @@ export type AirportPoiUncheckedCreateInput = {
   needsCrewCar?: boolean | null
   needsRideshare?: boolean | null
   accessSummary?: string | null
+  pilotRecommended?: boolean | null
+  recommendationNote?: string | null
   lastCalculatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -498,6 +526,8 @@ export type AirportPoiUpdateInput = {
   needsCrewCar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   needsRideshare?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   accessSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pilotRecommended?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  recommendationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastCalculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -520,6 +550,8 @@ export type AirportPoiUncheckedUpdateInput = {
   needsCrewCar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   needsRideshare?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   accessSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pilotRecommended?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  recommendationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastCalculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -540,6 +572,8 @@ export type AirportPoiCreateManyInput = {
   needsCrewCar?: boolean | null
   needsRideshare?: boolean | null
   accessSummary?: string | null
+  pilotRecommended?: boolean | null
+  recommendationNote?: string | null
   lastCalculatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -557,6 +591,8 @@ export type AirportPoiUpdateManyMutationInput = {
   needsCrewCar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   needsRideshare?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   accessSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pilotRecommended?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  recommendationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastCalculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -577,6 +613,8 @@ export type AirportPoiUncheckedUpdateManyInput = {
   needsCrewCar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   needsRideshare?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   accessSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pilotRecommended?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  recommendationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastCalculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -612,6 +650,8 @@ export type AirportPoiCountOrderByAggregateInput = {
   needsCrewCar?: Prisma.SortOrder
   needsRideshare?: Prisma.SortOrder
   accessSummary?: Prisma.SortOrder
+  pilotRecommended?: Prisma.SortOrder
+  recommendationNote?: Prisma.SortOrder
   lastCalculatedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -644,6 +684,8 @@ export type AirportPoiMaxOrderByAggregateInput = {
   needsCrewCar?: Prisma.SortOrder
   needsRideshare?: Prisma.SortOrder
   accessSummary?: Prisma.SortOrder
+  pilotRecommended?: Prisma.SortOrder
+  recommendationNote?: Prisma.SortOrder
   lastCalculatedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -664,6 +706,8 @@ export type AirportPoiMinOrderByAggregateInput = {
   needsCrewCar?: Prisma.SortOrder
   needsRideshare?: Prisma.SortOrder
   accessSummary?: Prisma.SortOrder
+  pilotRecommended?: Prisma.SortOrder
+  recommendationNote?: Prisma.SortOrder
   lastCalculatedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -679,6 +723,20 @@ export type AirportPoiSumOrderByAggregateInput = {
   transitMinutes?: Prisma.SortOrder
   drivingMinutes?: Prisma.SortOrder
   reachabilityScore?: Prisma.SortOrder
+}
+
+export type AirportPoiCreateNestedManyWithoutAirportInput = {
+  create?: Prisma.XOR<Prisma.AirportPoiCreateWithoutAirportInput, Prisma.AirportPoiUncheckedCreateWithoutAirportInput> | Prisma.AirportPoiCreateWithoutAirportInput[] | Prisma.AirportPoiUncheckedCreateWithoutAirportInput[]
+  connectOrCreate?: Prisma.AirportPoiCreateOrConnectWithoutAirportInput | Prisma.AirportPoiCreateOrConnectWithoutAirportInput[]
+  createMany?: Prisma.AirportPoiCreateManyAirportInputEnvelope
+  connect?: Prisma.AirportPoiWhereUniqueInput | Prisma.AirportPoiWhereUniqueInput[]
+}
+
+export type AirportPoiUncheckedCreateNestedManyWithoutAirportInput = {
+  create?: Prisma.XOR<Prisma.AirportPoiCreateWithoutAirportInput, Prisma.AirportPoiUncheckedCreateWithoutAirportInput> | Prisma.AirportPoiCreateWithoutAirportInput[] | Prisma.AirportPoiUncheckedCreateWithoutAirportInput[]
+  connectOrCreate?: Prisma.AirportPoiCreateOrConnectWithoutAirportInput | Prisma.AirportPoiCreateOrConnectWithoutAirportInput[]
+  createMany?: Prisma.AirportPoiCreateManyAirportInputEnvelope
+  connect?: Prisma.AirportPoiWhereUniqueInput | Prisma.AirportPoiWhereUniqueInput[]
 }
 
 export type AirportPoiUpdateManyWithoutAirportNestedInput = {
@@ -745,10 +803,6 @@ export type NullableEnumConfidenceLevelFieldUpdateOperationsInput = {
   set?: $Enums.ConfidenceLevel | null
 }
 
-export type NullableBoolFieldUpdateOperationsInput = {
-  set?: boolean | null
-}
-
 export type AirportPoiCreateWithoutAirportInput = {
   straightLineDistanceMeters?: number | null
   walkingMinutes?: number | null
@@ -761,6 +815,8 @@ export type AirportPoiCreateWithoutAirportInput = {
   needsCrewCar?: boolean | null
   needsRideshare?: boolean | null
   accessSummary?: string | null
+  pilotRecommended?: boolean | null
+  recommendationNote?: string | null
   lastCalculatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -781,6 +837,8 @@ export type AirportPoiUncheckedCreateWithoutAirportInput = {
   needsCrewCar?: boolean | null
   needsRideshare?: boolean | null
   accessSummary?: string | null
+  pilotRecommended?: boolean | null
+  recommendationNote?: string | null
   lastCalculatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -791,15 +849,15 @@ export type AirportPoiCreateOrConnectWithoutAirportInput = {
   create: Prisma.XOR<Prisma.AirportPoiCreateWithoutAirportInput, Prisma.AirportPoiUncheckedCreateWithoutAirportInput>
 }
 
+export type AirportPoiCreateManyAirportInputEnvelope = {
+  data: Prisma.AirportPoiCreateManyAirportInput | Prisma.AirportPoiCreateManyAirportInput[]
+  skipDuplicates?: boolean
+}
+
 export type AirportPoiUpsertWithWhereUniqueWithoutAirportInput = {
   where: Prisma.AirportPoiWhereUniqueInput
   update: Prisma.XOR<Prisma.AirportPoiUpdateWithoutAirportInput, Prisma.AirportPoiUncheckedUpdateWithoutAirportInput>
   create: Prisma.XOR<Prisma.AirportPoiCreateWithoutAirportInput, Prisma.AirportPoiUncheckedCreateWithoutAirportInput>
-}
-
-export type AirportPoiCreateManyAirportInputEnvelope = {
-  data: Prisma.AirportPoiCreateManyAirportInput | Prisma.AirportPoiCreateManyAirportInput[]
-  skipDuplicates?: boolean
 }
 
 export type AirportPoiUpdateWithWhereUniqueWithoutAirportInput = {
@@ -830,6 +888,8 @@ export type AirportPoiScalarWhereInput = {
   needsCrewCar?: Prisma.BoolNullableFilter<"AirportPoi"> | boolean | null
   needsRideshare?: Prisma.BoolNullableFilter<"AirportPoi"> | boolean | null
   accessSummary?: Prisma.StringNullableFilter<"AirportPoi"> | string | null
+  pilotRecommended?: Prisma.BoolNullableFilter<"AirportPoi"> | boolean | null
+  recommendationNote?: Prisma.StringNullableFilter<"AirportPoi"> | string | null
   lastCalculatedAt?: Prisma.DateTimeNullableFilter<"AirportPoi"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"AirportPoi"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AirportPoi"> | Date | string
@@ -847,6 +907,8 @@ export type AirportPoiCreateWithoutPoiInput = {
   needsCrewCar?: boolean | null
   needsRideshare?: boolean | null
   accessSummary?: string | null
+  pilotRecommended?: boolean | null
+  recommendationNote?: string | null
   lastCalculatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -867,6 +929,8 @@ export type AirportPoiUncheckedCreateWithoutPoiInput = {
   needsCrewCar?: boolean | null
   needsRideshare?: boolean | null
   accessSummary?: string | null
+  pilotRecommended?: boolean | null
+  recommendationNote?: string | null
   lastCalculatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -898,6 +962,27 @@ export type AirportPoiUpdateManyWithWhereWithoutPoiInput = {
   data: Prisma.XOR<Prisma.AirportPoiUpdateManyMutationInput, Prisma.AirportPoiUncheckedUpdateManyWithoutPoiInput>
 }
 
+export type AirportPoiCreateManyAirportInput = {
+  id?: number
+  poiId: number
+  straightLineDistanceMeters?: number | null
+  walkingMinutes?: number | null
+  bikingMinutes?: number | null
+  transitMinutes?: number | null
+  drivingMinutes?: number | null
+  preferredMode?: $Enums.AccessMode | null
+  accessConfidence?: $Enums.ConfidenceLevel | null
+  reachabilityScore?: number | null
+  needsCrewCar?: boolean | null
+  needsRideshare?: boolean | null
+  accessSummary?: string | null
+  pilotRecommended?: boolean | null
+  recommendationNote?: string | null
+  lastCalculatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
 export type AirportPoiUpdateWithoutAirportInput = {
   straightLineDistanceMeters?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   walkingMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -910,6 +995,8 @@ export type AirportPoiUpdateWithoutAirportInput = {
   needsCrewCar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   needsRideshare?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   accessSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pilotRecommended?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  recommendationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastCalculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -930,28 +1017,11 @@ export type AirportPoiUncheckedUpdateWithoutAirportInput = {
   needsCrewCar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   needsRideshare?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   accessSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pilotRecommended?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  recommendationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastCalculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type AirportPoiCreateManyAirportInput = {
-  id?: number
-  poiId: number
-  straightLineDistanceMeters?: number | null
-  walkingMinutes?: number | null
-  bikingMinutes?: number | null
-  transitMinutes?: number | null
-  drivingMinutes?: number | null
-  preferredMode?: $Enums.AccessMode | null
-  accessConfidence?: $Enums.ConfidenceLevel | null
-  reachabilityScore?: number | null
-  needsCrewCar?: boolean | null
-  needsRideshare?: boolean | null
-  accessSummary?: string | null
-  lastCalculatedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type AirportPoiUncheckedUpdateManyWithoutAirportInput = {
@@ -968,6 +1038,8 @@ export type AirportPoiUncheckedUpdateManyWithoutAirportInput = {
   needsCrewCar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   needsRideshare?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   accessSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pilotRecommended?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  recommendationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastCalculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -985,6 +1057,8 @@ export type AirportPoiUpdateWithoutPoiInput = {
   needsCrewCar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   needsRideshare?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   accessSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pilotRecommended?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  recommendationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastCalculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1005,6 +1079,8 @@ export type AirportPoiUncheckedUpdateWithoutPoiInput = {
   needsCrewCar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   needsRideshare?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   accessSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pilotRecommended?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  recommendationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastCalculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1024,6 +1100,8 @@ export type AirportPoiCreateManyPoiInput = {
   needsCrewCar?: boolean | null
   needsRideshare?: boolean | null
   accessSummary?: string | null
+  pilotRecommended?: boolean | null
+  recommendationNote?: string | null
   lastCalculatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1043,6 +1121,8 @@ export type AirportPoiUncheckedUpdateManyWithoutPoiInput = {
   needsCrewCar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   needsRideshare?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   accessSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pilotRecommended?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  recommendationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastCalculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1065,6 +1145,8 @@ export type AirportPoiSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   needsCrewCar?: boolean
   needsRideshare?: boolean
   accessSummary?: boolean
+  pilotRecommended?: boolean
+  recommendationNote?: boolean
   lastCalculatedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1087,6 +1169,8 @@ export type AirportPoiSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   needsCrewCar?: boolean
   needsRideshare?: boolean
   accessSummary?: boolean
+  pilotRecommended?: boolean
+  recommendationNote?: boolean
   lastCalculatedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1109,6 +1193,8 @@ export type AirportPoiSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   needsCrewCar?: boolean
   needsRideshare?: boolean
   accessSummary?: boolean
+  pilotRecommended?: boolean
+  recommendationNote?: boolean
   lastCalculatedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1131,12 +1217,14 @@ export type AirportPoiSelectScalar = {
   needsCrewCar?: boolean
   needsRideshare?: boolean
   accessSummary?: boolean
+  pilotRecommended?: boolean
+  recommendationNote?: boolean
   lastCalculatedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AirportPoiOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "airportId" | "poiId" | "straightLineDistanceMeters" | "walkingMinutes" | "bikingMinutes" | "transitMinutes" | "drivingMinutes" | "preferredMode" | "accessConfidence" | "reachabilityScore" | "needsCrewCar" | "needsRideshare" | "accessSummary" | "lastCalculatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["airportPoi"]>
+export type AirportPoiOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "airportId" | "poiId" | "straightLineDistanceMeters" | "walkingMinutes" | "bikingMinutes" | "transitMinutes" | "drivingMinutes" | "preferredMode" | "accessConfidence" | "reachabilityScore" | "needsCrewCar" | "needsRideshare" | "accessSummary" | "pilotRecommended" | "recommendationNote" | "lastCalculatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["airportPoi"]>
 export type AirportPoiInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   airport?: boolean | Prisma.AirportDefaultArgs<ExtArgs>
   poi?: boolean | Prisma.PoiDefaultArgs<ExtArgs>
@@ -1171,6 +1259,8 @@ export type $AirportPoiPayload<ExtArgs extends runtime.Types.Extensions.Internal
     needsCrewCar: boolean | null
     needsRideshare: boolean | null
     accessSummary: string | null
+    pilotRecommended: boolean | null
+    recommendationNote: string | null
     lastCalculatedAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -1613,6 +1703,8 @@ export interface AirportPoiFieldRefs {
   readonly needsCrewCar: Prisma.FieldRef<"AirportPoi", 'Boolean'>
   readonly needsRideshare: Prisma.FieldRef<"AirportPoi", 'Boolean'>
   readonly accessSummary: Prisma.FieldRef<"AirportPoi", 'String'>
+  readonly pilotRecommended: Prisma.FieldRef<"AirportPoi", 'Boolean'>
+  readonly recommendationNote: Prisma.FieldRef<"AirportPoi", 'String'>
   readonly lastCalculatedAt: Prisma.FieldRef<"AirportPoi", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"AirportPoi", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AirportPoi", 'DateTime'>

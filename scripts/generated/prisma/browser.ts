@@ -35,6 +35,11 @@ export * from './enums.ts';
  */
 export type Airport = Prisma.AirportModel
 /**
+ * Model TransientSyncJob
+ * 
+ */
+export type TransientSyncJob = Prisma.TransientSyncJobModel
+/**
  * Model Poi
  * *
  *  * Point of interest target model for MVP.
@@ -82,3 +87,8 @@ export type AirportFuelCache = Prisma.AirportFuelCacheModel
  * 
  */
 export type ListingClaim = Prisma.ListingClaimModel
+/**
+ * Model AirportFbo
+ * 
+ */
+export type AirportFbo = Prisma.AirportFboModel

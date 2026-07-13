@@ -57,6 +57,8 @@ interface NearbyPoi {
   preferredMode: string | null;
   needsRideshare: boolean | null;
   needsCrewCar: boolean | null;
+  pilotRecommended: boolean | null;
+  recommendationNote: string | null;
 }
 
 interface PanelApiResponse {
@@ -408,7 +410,17 @@ export default function AirportPanel({ airportCode, imperial, onClose }: Airport
                       {poi.address && (
                         <p className="mt-0.5 truncate text-xs text-gray-400">{poi.address}</p>
                       )}
-                      <div className="mt-2">
+                      {poi.pilotRecommended && poi.recommendationNote && (
+                        <p className="mt-1.5 text-xs italic text-sky-800">
+                          “{poi.recommendationNote}”
+                        </p>
+                      )}
+                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                        {poi.pilotRecommended && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-sky-800">
+                            🧑‍✈️ Pilot pick
+                          </span>
+                        )}
                         <TravelBadge poi={poi} />
                       </div>
                     </div>

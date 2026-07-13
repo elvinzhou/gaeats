@@ -239,12 +239,17 @@ model Airport {
 model TransientSyncJob {
   id            Int      @id @default(autoincrement())
   geminiJobName String   @db.VarChar(500)
+  // Which Gemini batch pipeline owns this job: TRANSIENT (parking info) or
+  // POI (restaurant/attraction recommendations). Each pipeline's submit and
+  // collect scripts only look at their own kind.
+  kind          String   @default("TRANSIENT") @db.VarChar(20)
   status        String   @db.VarChar(20)
   airportsJson  String   @db.Text
   createdAt     DateTime @default(now()) @db.Timestamptz
   updatedAt     DateTime @updatedAt @db.Timestamptz
 
   @@index([status])
+  @@index([kind, status])
   @@map("transient_sync_jobs")
 }
 
@@ -314,6 +319,10 @@ model AirportPoi {
   needsCrewCar               Boolean?
   needsRideshare             Boolean?
   accessSummary              String?          @db.Text
+  // Set by the POI recommendations pipeline when grounded Gemini search finds
+  // pilots recommending this place for this airport.
+  pilotRecommended           Boolean?
+  recommendationNote         String?          @db.Text
   lastCalculatedAt           DateTime?        @db.Timestamptz
   createdAt                  DateTime         @default(now()) @db.Timestamptz
   updatedAt                  DateTime         @updatedAt @db.Timestamptz

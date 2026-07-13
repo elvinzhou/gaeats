@@ -55,19 +55,40 @@ export async function action({ request, context }: Route.ActionArgs) {
 
   // Respond to Gemini immediately; dispatch GitHub Actions in the background.
   context.cloudflare.ctx.waitUntil(
-    dispatchCollectWorkflow(context.cloudflare.env.GITHUB_TOKEN, eventType, body.data?.id)
+    dispatchCollectWorkflows(context.cloudflare.env.GITHUB_TOKEN, eventType, body.data?.id)
   );
 
   return Response.json({ ok: true });
 }
 
-async function dispatchCollectWorkflow(
+// The thin payload doesn't say which pipeline the batch belongs to, so
+// dispatch every collect workflow — each collect script only processes jobs
+// of its own kind and exits quietly when it has none pending.
+const COLLECT_WORKFLOWS = [
+  "transient-sync-collect.yml",
+  "poi-recommendations-collect.yml",
+];
+
+async function dispatchCollectWorkflows(
   githubToken: string,
   eventType: string,
   geminiJobName?: string
 ) {
+  await Promise.all(
+    COLLECT_WORKFLOWS.map((workflow) =>
+      dispatchWorkflow(githubToken, workflow, eventType, geminiJobName)
+    )
+  );
+}
+
+async function dispatchWorkflow(
+  githubToken: string,
+  workflow: string,
+  eventType: string,
+  geminiJobName?: string
+) {
   const resp = await fetch(
-    "https://api.github.com/repos/elvinzhou/gaeats/actions/workflows/transient-sync-collect.yml/dispatches",
+    `https://api.github.com/repos/elvinzhou/gaeats/actions/workflows/${workflow}/dispatches`,
     {
       method: "POST",
       headers: {
@@ -76,7 +97,7 @@ async function dispatchCollectWorkflow(
         "Content-Type": "application/json",
         "User-Agent": "gaeats-webhook-receiver",
       },
-      // The collect script processes all PENDING jobs, so no inputs are needed.
+      // The collect scripts process all their PENDING jobs, so no inputs are needed.
       body: JSON.stringify({ ref: "main" }),
     }
   );
@@ -86,6 +107,7 @@ async function dispatchCollectWorkflow(
       JSON.stringify({
         level: "error",
         message: "GitHub Actions dispatch failed",
+        workflow,
         eventType,
         geminiJobName,
         status: resp.status,
@@ -98,6 +120,7 @@ async function dispatchCollectWorkflow(
       JSON.stringify({
         level: "info",
         message: "Collect workflow dispatched",
+        workflow,
         eventType,
         geminiJobName,
         timestamp: new Date().toISOString(),

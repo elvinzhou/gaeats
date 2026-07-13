@@ -57,8 +57,6 @@ export type AirportAvgAggregateOutputType = {
   annualGaLocalOps: number | null
   annualGaItinerantOps: number | null
   annualMilitaryOps: number | null
-  rampLatitude: number | null
-  rampLongitude: number | null
   syncPriority: number | null
 }
 
@@ -81,8 +79,6 @@ export type AirportSumAggregateOutputType = {
   annualGaLocalOps: number | null
   annualGaItinerantOps: number | null
   annualMilitaryOps: number | null
-  rampLatitude: number | null
-  rampLongitude: number | null
   syncPriority: number | null
 }
 
@@ -158,6 +154,9 @@ export type AirportMinAggregateOutputType = {
   annualOpsDate: string | null
   contractFuel: string | null
   storageFacilities: string | null
+  transientStorageHangar: boolean | null
+  transientStorageTiedown: boolean | null
+  transientStorageBuoy: boolean | null
   otherServices: string | null
   windIndicator: string | null
   minOperationalNetwork: string | null
@@ -168,9 +167,12 @@ export type AirportMinAggregateOutputType = {
   fboName: string | null
   fboPhone: string | null
   fboWebsite: string | null
+  websiteUrl: string | null
+  transientParkingNotes: string | null
+  transientParkingSource: string | null
+  transientParkingConfidence: string | null
+  transientParkingLastSyncAt: Date | null
   notes: string | null
-  rampLatitude: number | null
-  rampLongitude: number | null
   lastVerifiedAt: Date | null
   lastPoiSyncAt: Date | null
   nextPoiSyncAt: Date | null
@@ -251,6 +253,9 @@ export type AirportMaxAggregateOutputType = {
   annualOpsDate: string | null
   contractFuel: string | null
   storageFacilities: string | null
+  transientStorageHangar: boolean | null
+  transientStorageTiedown: boolean | null
+  transientStorageBuoy: boolean | null
   otherServices: string | null
   windIndicator: string | null
   minOperationalNetwork: string | null
@@ -261,9 +266,12 @@ export type AirportMaxAggregateOutputType = {
   fboName: string | null
   fboPhone: string | null
   fboWebsite: string | null
+  websiteUrl: string | null
+  transientParkingNotes: string | null
+  transientParkingSource: string | null
+  transientParkingConfidence: string | null
+  transientParkingLastSyncAt: Date | null
   notes: string | null
-  rampLatitude: number | null
-  rampLongitude: number | null
   lastVerifiedAt: Date | null
   lastPoiSyncAt: Date | null
   nextPoiSyncAt: Date | null
@@ -344,6 +352,9 @@ export type AirportCountAggregateOutputType = {
   annualOpsDate: number
   contractFuel: number
   storageFacilities: number
+  transientStorageHangar: number
+  transientStorageTiedown: number
+  transientStorageBuoy: number
   otherServices: number
   windIndicator: number
   minOperationalNetwork: number
@@ -354,9 +365,12 @@ export type AirportCountAggregateOutputType = {
   fboName: number
   fboPhone: number
   fboWebsite: number
+  websiteUrl: number
+  transientParkingNotes: number
+  transientParkingSource: number
+  transientParkingConfidence: number
+  transientParkingLastSyncAt: number
   notes: number
-  rampLatitude: number
-  rampLongitude: number
   lastVerifiedAt: number
   lastPoiSyncAt: number
   nextPoiSyncAt: number
@@ -386,8 +400,6 @@ export type AirportAvgAggregateInputType = {
   annualGaLocalOps?: true
   annualGaItinerantOps?: true
   annualMilitaryOps?: true
-  rampLatitude?: true
-  rampLongitude?: true
   syncPriority?: true
 }
 
@@ -410,8 +422,6 @@ export type AirportSumAggregateInputType = {
   annualGaLocalOps?: true
   annualGaItinerantOps?: true
   annualMilitaryOps?: true
-  rampLatitude?: true
-  rampLongitude?: true
   syncPriority?: true
 }
 
@@ -487,6 +497,9 @@ export type AirportMinAggregateInputType = {
   annualOpsDate?: true
   contractFuel?: true
   storageFacilities?: true
+  transientStorageHangar?: true
+  transientStorageTiedown?: true
+  transientStorageBuoy?: true
   otherServices?: true
   windIndicator?: true
   minOperationalNetwork?: true
@@ -497,9 +510,12 @@ export type AirportMinAggregateInputType = {
   fboName?: true
   fboPhone?: true
   fboWebsite?: true
+  websiteUrl?: true
+  transientParkingNotes?: true
+  transientParkingSource?: true
+  transientParkingConfidence?: true
+  transientParkingLastSyncAt?: true
   notes?: true
-  rampLatitude?: true
-  rampLongitude?: true
   lastVerifiedAt?: true
   lastPoiSyncAt?: true
   nextPoiSyncAt?: true
@@ -580,6 +596,9 @@ export type AirportMaxAggregateInputType = {
   annualOpsDate?: true
   contractFuel?: true
   storageFacilities?: true
+  transientStorageHangar?: true
+  transientStorageTiedown?: true
+  transientStorageBuoy?: true
   otherServices?: true
   windIndicator?: true
   minOperationalNetwork?: true
@@ -590,9 +609,12 @@ export type AirportMaxAggregateInputType = {
   fboName?: true
   fboPhone?: true
   fboWebsite?: true
+  websiteUrl?: true
+  transientParkingNotes?: true
+  transientParkingSource?: true
+  transientParkingConfidence?: true
+  transientParkingLastSyncAt?: true
   notes?: true
-  rampLatitude?: true
-  rampLongitude?: true
   lastVerifiedAt?: true
   lastPoiSyncAt?: true
   nextPoiSyncAt?: true
@@ -673,6 +695,9 @@ export type AirportCountAggregateInputType = {
   annualOpsDate?: true
   contractFuel?: true
   storageFacilities?: true
+  transientStorageHangar?: true
+  transientStorageTiedown?: true
+  transientStorageBuoy?: true
   otherServices?: true
   windIndicator?: true
   minOperationalNetwork?: true
@@ -683,9 +708,12 @@ export type AirportCountAggregateInputType = {
   fboName?: true
   fboPhone?: true
   fboWebsite?: true
+  websiteUrl?: true
+  transientParkingNotes?: true
+  transientParkingSource?: true
+  transientParkingConfidence?: true
+  transientParkingLastSyncAt?: true
   notes?: true
-  rampLatitude?: true
-  rampLongitude?: true
   lastVerifiedAt?: true
   lastPoiSyncAt?: true
   nextPoiSyncAt?: true
@@ -853,6 +881,9 @@ export type AirportGroupByOutputType = {
   annualOpsDate: string | null
   contractFuel: string | null
   storageFacilities: string | null
+  transientStorageHangar: boolean | null
+  transientStorageTiedown: boolean | null
+  transientStorageBuoy: boolean | null
   otherServices: string | null
   windIndicator: string | null
   minOperationalNetwork: string | null
@@ -863,9 +894,12 @@ export type AirportGroupByOutputType = {
   fboName: string | null
   fboPhone: string | null
   fboWebsite: string | null
+  websiteUrl: string | null
+  transientParkingNotes: string | null
+  transientParkingSource: string | null
+  transientParkingConfidence: string | null
+  transientParkingLastSyncAt: Date | null
   notes: string | null
-  rampLatitude: number | null
-  rampLongitude: number | null
   lastVerifiedAt: Date | null
   lastPoiSyncAt: Date | null
   nextPoiSyncAt: Date | null
@@ -969,6 +1003,9 @@ export type AirportWhereInput = {
   annualOpsDate?: Prisma.StringNullableFilter<"Airport"> | string | null
   contractFuel?: Prisma.StringNullableFilter<"Airport"> | string | null
   storageFacilities?: Prisma.StringNullableFilter<"Airport"> | string | null
+  transientStorageHangar?: Prisma.BoolNullableFilter<"Airport"> | boolean | null
+  transientStorageTiedown?: Prisma.BoolNullableFilter<"Airport"> | boolean | null
+  transientStorageBuoy?: Prisma.BoolNullableFilter<"Airport"> | boolean | null
   otherServices?: Prisma.StringNullableFilter<"Airport"> | string | null
   windIndicator?: Prisma.StringNullableFilter<"Airport"> | string | null
   minOperationalNetwork?: Prisma.StringNullableFilter<"Airport"> | string | null
@@ -979,9 +1016,12 @@ export type AirportWhereInput = {
   fboName?: Prisma.StringNullableFilter<"Airport"> | string | null
   fboPhone?: Prisma.StringNullableFilter<"Airport"> | string | null
   fboWebsite?: Prisma.StringNullableFilter<"Airport"> | string | null
+  websiteUrl?: Prisma.StringNullableFilter<"Airport"> | string | null
+  transientParkingNotes?: Prisma.StringNullableFilter<"Airport"> | string | null
+  transientParkingSource?: Prisma.StringNullableFilter<"Airport"> | string | null
+  transientParkingConfidence?: Prisma.StringNullableFilter<"Airport"> | string | null
+  transientParkingLastSyncAt?: Prisma.DateTimeNullableFilter<"Airport"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Airport"> | string | null
-  rampLatitude?: Prisma.FloatNullableFilter<"Airport"> | number | null
-  rampLongitude?: Prisma.FloatNullableFilter<"Airport"> | number | null
   lastVerifiedAt?: Prisma.DateTimeNullableFilter<"Airport"> | Date | string | null
   lastPoiSyncAt?: Prisma.DateTimeNullableFilter<"Airport"> | Date | string | null
   nextPoiSyncAt?: Prisma.DateTimeNullableFilter<"Airport"> | Date | string | null
@@ -992,6 +1032,7 @@ export type AirportWhereInput = {
   poiLinks?: Prisma.AirportPoiListRelationFilter
   pilotReviews?: Prisma.PilotReviewListRelationFilter
   accessReports?: Prisma.PilotAccessReportListRelationFilter
+  fbos?: Prisma.AirportFboListRelationFilter
 }
 
 export type AirportOrderByWithRelationInput = {
@@ -1066,6 +1107,9 @@ export type AirportOrderByWithRelationInput = {
   annualOpsDate?: Prisma.SortOrderInput | Prisma.SortOrder
   contractFuel?: Prisma.SortOrderInput | Prisma.SortOrder
   storageFacilities?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientStorageHangar?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientStorageTiedown?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientStorageBuoy?: Prisma.SortOrderInput | Prisma.SortOrder
   otherServices?: Prisma.SortOrderInput | Prisma.SortOrder
   windIndicator?: Prisma.SortOrderInput | Prisma.SortOrder
   minOperationalNetwork?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -1076,9 +1120,12 @@ export type AirportOrderByWithRelationInput = {
   fboName?: Prisma.SortOrderInput | Prisma.SortOrder
   fboPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   fboWebsite?: Prisma.SortOrderInput | Prisma.SortOrder
+  websiteUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientParkingNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientParkingSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientParkingConfidence?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientParkingLastSyncAt?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
-  rampLatitude?: Prisma.SortOrderInput | Prisma.SortOrder
-  rampLongitude?: Prisma.SortOrderInput | Prisma.SortOrder
   lastVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   lastPoiSyncAt?: Prisma.SortOrderInput | Prisma.SortOrder
   nextPoiSyncAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -1089,6 +1136,7 @@ export type AirportOrderByWithRelationInput = {
   poiLinks?: Prisma.AirportPoiOrderByRelationAggregateInput
   pilotReviews?: Prisma.PilotReviewOrderByRelationAggregateInput
   accessReports?: Prisma.PilotAccessReportOrderByRelationAggregateInput
+  fbos?: Prisma.AirportFboOrderByRelationAggregateInput
 }
 
 export type AirportWhereUniqueInput = Prisma.AtLeast<{
@@ -1166,6 +1214,9 @@ export type AirportWhereUniqueInput = Prisma.AtLeast<{
   annualOpsDate?: Prisma.StringNullableFilter<"Airport"> | string | null
   contractFuel?: Prisma.StringNullableFilter<"Airport"> | string | null
   storageFacilities?: Prisma.StringNullableFilter<"Airport"> | string | null
+  transientStorageHangar?: Prisma.BoolNullableFilter<"Airport"> | boolean | null
+  transientStorageTiedown?: Prisma.BoolNullableFilter<"Airport"> | boolean | null
+  transientStorageBuoy?: Prisma.BoolNullableFilter<"Airport"> | boolean | null
   otherServices?: Prisma.StringNullableFilter<"Airport"> | string | null
   windIndicator?: Prisma.StringNullableFilter<"Airport"> | string | null
   minOperationalNetwork?: Prisma.StringNullableFilter<"Airport"> | string | null
@@ -1176,9 +1227,12 @@ export type AirportWhereUniqueInput = Prisma.AtLeast<{
   fboName?: Prisma.StringNullableFilter<"Airport"> | string | null
   fboPhone?: Prisma.StringNullableFilter<"Airport"> | string | null
   fboWebsite?: Prisma.StringNullableFilter<"Airport"> | string | null
+  websiteUrl?: Prisma.StringNullableFilter<"Airport"> | string | null
+  transientParkingNotes?: Prisma.StringNullableFilter<"Airport"> | string | null
+  transientParkingSource?: Prisma.StringNullableFilter<"Airport"> | string | null
+  transientParkingConfidence?: Prisma.StringNullableFilter<"Airport"> | string | null
+  transientParkingLastSyncAt?: Prisma.DateTimeNullableFilter<"Airport"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Airport"> | string | null
-  rampLatitude?: Prisma.FloatNullableFilter<"Airport"> | number | null
-  rampLongitude?: Prisma.FloatNullableFilter<"Airport"> | number | null
   lastVerifiedAt?: Prisma.DateTimeNullableFilter<"Airport"> | Date | string | null
   lastPoiSyncAt?: Prisma.DateTimeNullableFilter<"Airport"> | Date | string | null
   nextPoiSyncAt?: Prisma.DateTimeNullableFilter<"Airport"> | Date | string | null
@@ -1189,6 +1243,7 @@ export type AirportWhereUniqueInput = Prisma.AtLeast<{
   poiLinks?: Prisma.AirportPoiListRelationFilter
   pilotReviews?: Prisma.PilotReviewListRelationFilter
   accessReports?: Prisma.PilotAccessReportListRelationFilter
+  fbos?: Prisma.AirportFboListRelationFilter
 }, "id" | "code" | "faaCode" | "icaoCode" | "iataCode">
 
 export type AirportOrderByWithAggregationInput = {
@@ -1263,6 +1318,9 @@ export type AirportOrderByWithAggregationInput = {
   annualOpsDate?: Prisma.SortOrderInput | Prisma.SortOrder
   contractFuel?: Prisma.SortOrderInput | Prisma.SortOrder
   storageFacilities?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientStorageHangar?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientStorageTiedown?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientStorageBuoy?: Prisma.SortOrderInput | Prisma.SortOrder
   otherServices?: Prisma.SortOrderInput | Prisma.SortOrder
   windIndicator?: Prisma.SortOrderInput | Prisma.SortOrder
   minOperationalNetwork?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -1273,9 +1331,12 @@ export type AirportOrderByWithAggregationInput = {
   fboName?: Prisma.SortOrderInput | Prisma.SortOrder
   fboPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   fboWebsite?: Prisma.SortOrderInput | Prisma.SortOrder
+  websiteUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientParkingNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientParkingSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientParkingConfidence?: Prisma.SortOrderInput | Prisma.SortOrder
+  transientParkingLastSyncAt?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
-  rampLatitude?: Prisma.SortOrderInput | Prisma.SortOrder
-  rampLongitude?: Prisma.SortOrderInput | Prisma.SortOrder
   lastVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   lastPoiSyncAt?: Prisma.SortOrderInput | Prisma.SortOrder
   nextPoiSyncAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -1364,6 +1425,9 @@ export type AirportScalarWhereWithAggregatesInput = {
   annualOpsDate?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
   contractFuel?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
   storageFacilities?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
+  transientStorageHangar?: Prisma.BoolNullableWithAggregatesFilter<"Airport"> | boolean | null
+  transientStorageTiedown?: Prisma.BoolNullableWithAggregatesFilter<"Airport"> | boolean | null
+  transientStorageBuoy?: Prisma.BoolNullableWithAggregatesFilter<"Airport"> | boolean | null
   otherServices?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
   windIndicator?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
   minOperationalNetwork?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
@@ -1374,15 +1438,225 @@ export type AirportScalarWhereWithAggregatesInput = {
   fboName?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
   fboPhone?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
   fboWebsite?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
+  websiteUrl?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
+  transientParkingNotes?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
+  transientParkingSource?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
+  transientParkingConfidence?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
+  transientParkingLastSyncAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Airport"> | Date | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Airport"> | string | null
-  rampLatitude?: Prisma.FloatNullableWithAggregatesFilter<"Airport"> | number | null
-  rampLongitude?: Prisma.FloatNullableWithAggregatesFilter<"Airport"> | number | null
   lastVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Airport"> | Date | string | null
   lastPoiSyncAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Airport"> | Date | string | null
   nextPoiSyncAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Airport"> | Date | string | null
   syncPriority?: Prisma.IntWithAggregatesFilter<"Airport"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Airport"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Airport"> | Date | string
+}
+
+export type AirportCreateInput = {
+  code: string
+  faaCode?: string | null
+  icaoCode?: string | null
+  iataCode?: string | null
+  source?: $Enums.AirportSource
+  sourceDataset?: string | null
+  sourceRecordUpdatedAt?: Date | string | null
+  sourceRefreshedAt?: Date | string | null
+  facilityType?: string | null
+  ownershipType?: string | null
+  airportUse?: string | null
+  elevation?: number | null
+  siteNumber?: string | null
+  faaRegionCode?: string | null
+  stateName?: string | null
+  countyName?: string | null
+  countyState?: string | null
+  ownerName?: string | null
+  ownerPhone?: string | null
+  managerName?: string | null
+  managerPhone?: string | null
+  magVariation?: string | null
+  magVariationYear?: string | null
+  trafficPatternAltitude?: number | null
+  sectionalChart?: string | null
+  distanceFromCity?: number | null
+  directionFromCity?: string | null
+  acreage?: number | null
+  artccBoundaryId?: string | null
+  artccResponsibleId?: string | null
+  notamFacility?: string | null
+  notamDService?: string | null
+  activationDate?: string | null
+  airportStatus?: string | null
+  arffCertification?: string | null
+  npiasAgreements?: string | null
+  airspaceAnalysis?: string | null
+  customsEntry?: string | null
+  customsLanding?: string | null
+  jointUse?: string | null
+  militaryRights?: string | null
+  fuelTypes?: string | null
+  airframeRepair?: string | null
+  engineRepair?: string | null
+  bottledOxygen?: string | null
+  bulkOxygen?: string | null
+  lightingSchedule?: string | null
+  beaconSchedule?: string | null
+  controlTower?: string | null
+  unicomFrequency?: string | null
+  ctafFrequency?: string | null
+  segmentedCircle?: string | null
+  beaconColor?: string | null
+  landingFee?: string | null
+  singleEngineCount?: number | null
+  multiEngineCount?: number | null
+  jetEngineCount?: number | null
+  helicopterCount?: number | null
+  gliderCount?: number | null
+  militaryCount?: number | null
+  ultralightCount?: number | null
+  annualCommercialOps?: number | null
+  annualCommuterOps?: number | null
+  annualAirTaxiOps?: number | null
+  annualGaLocalOps?: number | null
+  annualGaItinerantOps?: number | null
+  annualMilitaryOps?: number | null
+  annualOpsDate?: string | null
+  contractFuel?: string | null
+  storageFacilities?: string | null
+  transientStorageHangar?: boolean | null
+  transientStorageTiedown?: boolean | null
+  transientStorageBuoy?: boolean | null
+  otherServices?: string | null
+  windIndicator?: string | null
+  minOperationalNetwork?: string | null
+  name: string
+  city: string
+  state?: string | null
+  country?: string
+  fboName?: string | null
+  fboPhone?: string | null
+  fboWebsite?: string | null
+  websiteUrl?: string | null
+  transientParkingNotes?: string | null
+  transientParkingSource?: string | null
+  transientParkingConfidence?: string | null
+  transientParkingLastSyncAt?: Date | string | null
+  notes?: string | null
+  lastVerifiedAt?: Date | string | null
+  lastPoiSyncAt?: Date | string | null
+  nextPoiSyncAt?: Date | string | null
+  syncPriority?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accessFacts?: Prisma.AirportAccessFactCreateNestedManyWithoutAirportInput
+  poiLinks?: Prisma.AirportPoiCreateNestedManyWithoutAirportInput
+  pilotReviews?: Prisma.PilotReviewCreateNestedManyWithoutAirportInput
+  accessReports?: Prisma.PilotAccessReportCreateNestedManyWithoutAirportInput
+  fbos?: Prisma.AirportFboCreateNestedManyWithoutAirportInput
+}
+
+export type AirportUncheckedCreateInput = {
+  id?: number
+  code: string
+  faaCode?: string | null
+  icaoCode?: string | null
+  iataCode?: string | null
+  source?: $Enums.AirportSource
+  sourceDataset?: string | null
+  sourceRecordUpdatedAt?: Date | string | null
+  sourceRefreshedAt?: Date | string | null
+  facilityType?: string | null
+  ownershipType?: string | null
+  airportUse?: string | null
+  elevation?: number | null
+  siteNumber?: string | null
+  faaRegionCode?: string | null
+  stateName?: string | null
+  countyName?: string | null
+  countyState?: string | null
+  ownerName?: string | null
+  ownerPhone?: string | null
+  managerName?: string | null
+  managerPhone?: string | null
+  magVariation?: string | null
+  magVariationYear?: string | null
+  trafficPatternAltitude?: number | null
+  sectionalChart?: string | null
+  distanceFromCity?: number | null
+  directionFromCity?: string | null
+  acreage?: number | null
+  artccBoundaryId?: string | null
+  artccResponsibleId?: string | null
+  notamFacility?: string | null
+  notamDService?: string | null
+  activationDate?: string | null
+  airportStatus?: string | null
+  arffCertification?: string | null
+  npiasAgreements?: string | null
+  airspaceAnalysis?: string | null
+  customsEntry?: string | null
+  customsLanding?: string | null
+  jointUse?: string | null
+  militaryRights?: string | null
+  fuelTypes?: string | null
+  airframeRepair?: string | null
+  engineRepair?: string | null
+  bottledOxygen?: string | null
+  bulkOxygen?: string | null
+  lightingSchedule?: string | null
+  beaconSchedule?: string | null
+  controlTower?: string | null
+  unicomFrequency?: string | null
+  ctafFrequency?: string | null
+  segmentedCircle?: string | null
+  beaconColor?: string | null
+  landingFee?: string | null
+  singleEngineCount?: number | null
+  multiEngineCount?: number | null
+  jetEngineCount?: number | null
+  helicopterCount?: number | null
+  gliderCount?: number | null
+  militaryCount?: number | null
+  ultralightCount?: number | null
+  annualCommercialOps?: number | null
+  annualCommuterOps?: number | null
+  annualAirTaxiOps?: number | null
+  annualGaLocalOps?: number | null
+  annualGaItinerantOps?: number | null
+  annualMilitaryOps?: number | null
+  annualOpsDate?: string | null
+  contractFuel?: string | null
+  storageFacilities?: string | null
+  transientStorageHangar?: boolean | null
+  transientStorageTiedown?: boolean | null
+  transientStorageBuoy?: boolean | null
+  otherServices?: string | null
+  windIndicator?: string | null
+  minOperationalNetwork?: string | null
+  name: string
+  city: string
+  state?: string | null
+  country?: string
+  fboName?: string | null
+  fboPhone?: string | null
+  fboWebsite?: string | null
+  websiteUrl?: string | null
+  transientParkingNotes?: string | null
+  transientParkingSource?: string | null
+  transientParkingConfidence?: string | null
+  transientParkingLastSyncAt?: Date | string | null
+  notes?: string | null
+  lastVerifiedAt?: Date | string | null
+  lastPoiSyncAt?: Date | string | null
+  nextPoiSyncAt?: Date | string | null
+  syncPriority?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accessFacts?: Prisma.AirportAccessFactUncheckedCreateNestedManyWithoutAirportInput
+  poiLinks?: Prisma.AirportPoiUncheckedCreateNestedManyWithoutAirportInput
+  pilotReviews?: Prisma.PilotReviewUncheckedCreateNestedManyWithoutAirportInput
+  accessReports?: Prisma.PilotAccessReportUncheckedCreateNestedManyWithoutAirportInput
+  fbos?: Prisma.AirportFboUncheckedCreateNestedManyWithoutAirportInput
 }
 
 export type AirportUpdateInput = {
@@ -1456,6 +1730,9 @@ export type AirportUpdateInput = {
   annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1466,9 +1743,12 @@ export type AirportUpdateInput = {
   fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rampLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  rampLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1479,6 +1759,7 @@ export type AirportUpdateInput = {
   poiLinks?: Prisma.AirportPoiUpdateManyWithoutAirportNestedInput
   pilotReviews?: Prisma.PilotReviewUpdateManyWithoutAirportNestedInput
   accessReports?: Prisma.PilotAccessReportUpdateManyWithoutAirportNestedInput
+  fbos?: Prisma.AirportFboUpdateManyWithoutAirportNestedInput
 }
 
 export type AirportUncheckedUpdateInput = {
@@ -1553,6 +1834,9 @@ export type AirportUncheckedUpdateInput = {
   annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1563,9 +1847,12 @@ export type AirportUncheckedUpdateInput = {
   fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rampLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  rampLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1576,6 +1863,106 @@ export type AirportUncheckedUpdateInput = {
   poiLinks?: Prisma.AirportPoiUncheckedUpdateManyWithoutAirportNestedInput
   pilotReviews?: Prisma.PilotReviewUncheckedUpdateManyWithoutAirportNestedInput
   accessReports?: Prisma.PilotAccessReportUncheckedUpdateManyWithoutAirportNestedInput
+  fbos?: Prisma.AirportFboUncheckedUpdateManyWithoutAirportNestedInput
+}
+
+export type AirportCreateManyInput = {
+  id?: number
+  code: string
+  faaCode?: string | null
+  icaoCode?: string | null
+  iataCode?: string | null
+  source?: $Enums.AirportSource
+  sourceDataset?: string | null
+  sourceRecordUpdatedAt?: Date | string | null
+  sourceRefreshedAt?: Date | string | null
+  facilityType?: string | null
+  ownershipType?: string | null
+  airportUse?: string | null
+  elevation?: number | null
+  siteNumber?: string | null
+  faaRegionCode?: string | null
+  stateName?: string | null
+  countyName?: string | null
+  countyState?: string | null
+  ownerName?: string | null
+  ownerPhone?: string | null
+  managerName?: string | null
+  managerPhone?: string | null
+  magVariation?: string | null
+  magVariationYear?: string | null
+  trafficPatternAltitude?: number | null
+  sectionalChart?: string | null
+  distanceFromCity?: number | null
+  directionFromCity?: string | null
+  acreage?: number | null
+  artccBoundaryId?: string | null
+  artccResponsibleId?: string | null
+  notamFacility?: string | null
+  notamDService?: string | null
+  activationDate?: string | null
+  airportStatus?: string | null
+  arffCertification?: string | null
+  npiasAgreements?: string | null
+  airspaceAnalysis?: string | null
+  customsEntry?: string | null
+  customsLanding?: string | null
+  jointUse?: string | null
+  militaryRights?: string | null
+  fuelTypes?: string | null
+  airframeRepair?: string | null
+  engineRepair?: string | null
+  bottledOxygen?: string | null
+  bulkOxygen?: string | null
+  lightingSchedule?: string | null
+  beaconSchedule?: string | null
+  controlTower?: string | null
+  unicomFrequency?: string | null
+  ctafFrequency?: string | null
+  segmentedCircle?: string | null
+  beaconColor?: string | null
+  landingFee?: string | null
+  singleEngineCount?: number | null
+  multiEngineCount?: number | null
+  jetEngineCount?: number | null
+  helicopterCount?: number | null
+  gliderCount?: number | null
+  militaryCount?: number | null
+  ultralightCount?: number | null
+  annualCommercialOps?: number | null
+  annualCommuterOps?: number | null
+  annualAirTaxiOps?: number | null
+  annualGaLocalOps?: number | null
+  annualGaItinerantOps?: number | null
+  annualMilitaryOps?: number | null
+  annualOpsDate?: string | null
+  contractFuel?: string | null
+  storageFacilities?: string | null
+  transientStorageHangar?: boolean | null
+  transientStorageTiedown?: boolean | null
+  transientStorageBuoy?: boolean | null
+  otherServices?: string | null
+  windIndicator?: string | null
+  minOperationalNetwork?: string | null
+  name: string
+  city: string
+  state?: string | null
+  country?: string
+  fboName?: string | null
+  fboPhone?: string | null
+  fboWebsite?: string | null
+  websiteUrl?: string | null
+  transientParkingNotes?: string | null
+  transientParkingSource?: string | null
+  transientParkingConfidence?: string | null
+  transientParkingLastSyncAt?: Date | string | null
+  notes?: string | null
+  lastVerifiedAt?: Date | string | null
+  lastPoiSyncAt?: Date | string | null
+  nextPoiSyncAt?: Date | string | null
+  syncPriority?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AirportUpdateManyMutationInput = {
@@ -1649,6 +2036,9 @@ export type AirportUpdateManyMutationInput = {
   annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1659,9 +2049,12 @@ export type AirportUpdateManyMutationInput = {
   fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rampLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  rampLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1742,6 +2135,9 @@ export type AirportUncheckedUpdateManyInput = {
   annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1752,9 +2148,12 @@ export type AirportUncheckedUpdateManyInput = {
   fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rampLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  rampLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1835,6 +2234,9 @@ export type AirportCountOrderByAggregateInput = {
   annualOpsDate?: Prisma.SortOrder
   contractFuel?: Prisma.SortOrder
   storageFacilities?: Prisma.SortOrder
+  transientStorageHangar?: Prisma.SortOrder
+  transientStorageTiedown?: Prisma.SortOrder
+  transientStorageBuoy?: Prisma.SortOrder
   otherServices?: Prisma.SortOrder
   windIndicator?: Prisma.SortOrder
   minOperationalNetwork?: Prisma.SortOrder
@@ -1845,9 +2247,12 @@ export type AirportCountOrderByAggregateInput = {
   fboName?: Prisma.SortOrder
   fboPhone?: Prisma.SortOrder
   fboWebsite?: Prisma.SortOrder
+  websiteUrl?: Prisma.SortOrder
+  transientParkingNotes?: Prisma.SortOrder
+  transientParkingSource?: Prisma.SortOrder
+  transientParkingConfidence?: Prisma.SortOrder
+  transientParkingLastSyncAt?: Prisma.SortOrder
   notes?: Prisma.SortOrder
-  rampLatitude?: Prisma.SortOrder
-  rampLongitude?: Prisma.SortOrder
   lastVerifiedAt?: Prisma.SortOrder
   lastPoiSyncAt?: Prisma.SortOrder
   nextPoiSyncAt?: Prisma.SortOrder
@@ -1875,8 +2280,6 @@ export type AirportAvgOrderByAggregateInput = {
   annualGaLocalOps?: Prisma.SortOrder
   annualGaItinerantOps?: Prisma.SortOrder
   annualMilitaryOps?: Prisma.SortOrder
-  rampLatitude?: Prisma.SortOrder
-  rampLongitude?: Prisma.SortOrder
   syncPriority?: Prisma.SortOrder
 }
 
@@ -1952,6 +2355,9 @@ export type AirportMaxOrderByAggregateInput = {
   annualOpsDate?: Prisma.SortOrder
   contractFuel?: Prisma.SortOrder
   storageFacilities?: Prisma.SortOrder
+  transientStorageHangar?: Prisma.SortOrder
+  transientStorageTiedown?: Prisma.SortOrder
+  transientStorageBuoy?: Prisma.SortOrder
   otherServices?: Prisma.SortOrder
   windIndicator?: Prisma.SortOrder
   minOperationalNetwork?: Prisma.SortOrder
@@ -1962,9 +2368,12 @@ export type AirportMaxOrderByAggregateInput = {
   fboName?: Prisma.SortOrder
   fboPhone?: Prisma.SortOrder
   fboWebsite?: Prisma.SortOrder
+  websiteUrl?: Prisma.SortOrder
+  transientParkingNotes?: Prisma.SortOrder
+  transientParkingSource?: Prisma.SortOrder
+  transientParkingConfidence?: Prisma.SortOrder
+  transientParkingLastSyncAt?: Prisma.SortOrder
   notes?: Prisma.SortOrder
-  rampLatitude?: Prisma.SortOrder
-  rampLongitude?: Prisma.SortOrder
   lastVerifiedAt?: Prisma.SortOrder
   lastPoiSyncAt?: Prisma.SortOrder
   nextPoiSyncAt?: Prisma.SortOrder
@@ -2045,6 +2454,9 @@ export type AirportMinOrderByAggregateInput = {
   annualOpsDate?: Prisma.SortOrder
   contractFuel?: Prisma.SortOrder
   storageFacilities?: Prisma.SortOrder
+  transientStorageHangar?: Prisma.SortOrder
+  transientStorageTiedown?: Prisma.SortOrder
+  transientStorageBuoy?: Prisma.SortOrder
   otherServices?: Prisma.SortOrder
   windIndicator?: Prisma.SortOrder
   minOperationalNetwork?: Prisma.SortOrder
@@ -2055,9 +2467,12 @@ export type AirportMinOrderByAggregateInput = {
   fboName?: Prisma.SortOrder
   fboPhone?: Prisma.SortOrder
   fboWebsite?: Prisma.SortOrder
+  websiteUrl?: Prisma.SortOrder
+  transientParkingNotes?: Prisma.SortOrder
+  transientParkingSource?: Prisma.SortOrder
+  transientParkingConfidence?: Prisma.SortOrder
+  transientParkingLastSyncAt?: Prisma.SortOrder
   notes?: Prisma.SortOrder
-  rampLatitude?: Prisma.SortOrder
-  rampLongitude?: Prisma.SortOrder
   lastVerifiedAt?: Prisma.SortOrder
   lastPoiSyncAt?: Prisma.SortOrder
   nextPoiSyncAt?: Prisma.SortOrder
@@ -2085,8 +2500,6 @@ export type AirportSumOrderByAggregateInput = {
   annualGaLocalOps?: Prisma.SortOrder
   annualGaItinerantOps?: Prisma.SortOrder
   annualMilitaryOps?: Prisma.SortOrder
-  rampLatitude?: Prisma.SortOrder
-  rampLongitude?: Prisma.SortOrder
   syncPriority?: Prisma.SortOrder
 }
 
@@ -2132,6 +2545,10 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type NullableBoolFieldUpdateOperationsInput = {
+  set?: boolean | null
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
@@ -2145,28 +2562,43 @@ export type DateTimeFieldUpdateOperationsInput = {
 }
 
 export type AirportCreateNestedOneWithoutPoiLinksInput = {
+  create?: Prisma.XOR<Prisma.AirportCreateWithoutPoiLinksInput, Prisma.AirportUncheckedCreateWithoutPoiLinksInput>
+  connectOrCreate?: Prisma.AirportCreateOrConnectWithoutPoiLinksInput
   connect?: Prisma.AirportWhereUniqueInput
 }
 
 export type AirportUpdateOneRequiredWithoutPoiLinksNestedInput = {
+  create?: Prisma.XOR<Prisma.AirportCreateWithoutPoiLinksInput, Prisma.AirportUncheckedCreateWithoutPoiLinksInput>
+  connectOrCreate?: Prisma.AirportCreateOrConnectWithoutPoiLinksInput
+  upsert?: Prisma.AirportUpsertWithoutPoiLinksInput
   connect?: Prisma.AirportWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.AirportUpdateToOneWithWhereWithoutPoiLinksInput, Prisma.AirportUpdateWithoutPoiLinksInput>, Prisma.AirportUncheckedUpdateWithoutPoiLinksInput>
 }
 
 export type AirportCreateNestedOneWithoutAccessFactsInput = {
+  create?: Prisma.XOR<Prisma.AirportCreateWithoutAccessFactsInput, Prisma.AirportUncheckedCreateWithoutAccessFactsInput>
+  connectOrCreate?: Prisma.AirportCreateOrConnectWithoutAccessFactsInput
   connect?: Prisma.AirportWhereUniqueInput
 }
 
 export type AirportUpdateOneRequiredWithoutAccessFactsNestedInput = {
+  create?: Prisma.XOR<Prisma.AirportCreateWithoutAccessFactsInput, Prisma.AirportUncheckedCreateWithoutAccessFactsInput>
+  connectOrCreate?: Prisma.AirportCreateOrConnectWithoutAccessFactsInput
+  upsert?: Prisma.AirportUpsertWithoutAccessFactsInput
   connect?: Prisma.AirportWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.AirportUpdateToOneWithWhereWithoutAccessFactsInput, Prisma.AirportUpdateWithoutAccessFactsInput>, Prisma.AirportUncheckedUpdateWithoutAccessFactsInput>
 }
 
 export type AirportCreateNestedOneWithoutPilotReviewsInput = {
+  create?: Prisma.XOR<Prisma.AirportCreateWithoutPilotReviewsInput, Prisma.AirportUncheckedCreateWithoutPilotReviewsInput>
+  connectOrCreate?: Prisma.AirportCreateOrConnectWithoutPilotReviewsInput
   connect?: Prisma.AirportWhereUniqueInput
 }
 
 export type AirportUpdateOneWithoutPilotReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.AirportCreateWithoutPilotReviewsInput, Prisma.AirportUncheckedCreateWithoutPilotReviewsInput>
+  connectOrCreate?: Prisma.AirportCreateOrConnectWithoutPilotReviewsInput
+  upsert?: Prisma.AirportUpsertWithoutPilotReviewsInput
   disconnect?: Prisma.AirportWhereInput | boolean
   delete?: Prisma.AirportWhereInput | boolean
   connect?: Prisma.AirportWhereUniqueInput
@@ -2174,12 +2606,247 @@ export type AirportUpdateOneWithoutPilotReviewsNestedInput = {
 }
 
 export type AirportCreateNestedOneWithoutAccessReportsInput = {
+  create?: Prisma.XOR<Prisma.AirportCreateWithoutAccessReportsInput, Prisma.AirportUncheckedCreateWithoutAccessReportsInput>
+  connectOrCreate?: Prisma.AirportCreateOrConnectWithoutAccessReportsInput
   connect?: Prisma.AirportWhereUniqueInput
 }
 
 export type AirportUpdateOneRequiredWithoutAccessReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.AirportCreateWithoutAccessReportsInput, Prisma.AirportUncheckedCreateWithoutAccessReportsInput>
+  connectOrCreate?: Prisma.AirportCreateOrConnectWithoutAccessReportsInput
+  upsert?: Prisma.AirportUpsertWithoutAccessReportsInput
   connect?: Prisma.AirportWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.AirportUpdateToOneWithWhereWithoutAccessReportsInput, Prisma.AirportUpdateWithoutAccessReportsInput>, Prisma.AirportUncheckedUpdateWithoutAccessReportsInput>
+}
+
+export type AirportCreateNestedOneWithoutFbosInput = {
+  create?: Prisma.XOR<Prisma.AirportCreateWithoutFbosInput, Prisma.AirportUncheckedCreateWithoutFbosInput>
+  connectOrCreate?: Prisma.AirportCreateOrConnectWithoutFbosInput
+  connect?: Prisma.AirportWhereUniqueInput
+}
+
+export type AirportUpdateOneRequiredWithoutFbosNestedInput = {
+  create?: Prisma.XOR<Prisma.AirportCreateWithoutFbosInput, Prisma.AirportUncheckedCreateWithoutFbosInput>
+  connectOrCreate?: Prisma.AirportCreateOrConnectWithoutFbosInput
+  upsert?: Prisma.AirportUpsertWithoutFbosInput
+  connect?: Prisma.AirportWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AirportUpdateToOneWithWhereWithoutFbosInput, Prisma.AirportUpdateWithoutFbosInput>, Prisma.AirportUncheckedUpdateWithoutFbosInput>
+}
+
+export type AirportCreateWithoutPoiLinksInput = {
+  code: string
+  faaCode?: string | null
+  icaoCode?: string | null
+  iataCode?: string | null
+  source?: $Enums.AirportSource
+  sourceDataset?: string | null
+  sourceRecordUpdatedAt?: Date | string | null
+  sourceRefreshedAt?: Date | string | null
+  facilityType?: string | null
+  ownershipType?: string | null
+  airportUse?: string | null
+  elevation?: number | null
+  siteNumber?: string | null
+  faaRegionCode?: string | null
+  stateName?: string | null
+  countyName?: string | null
+  countyState?: string | null
+  ownerName?: string | null
+  ownerPhone?: string | null
+  managerName?: string | null
+  managerPhone?: string | null
+  magVariation?: string | null
+  magVariationYear?: string | null
+  trafficPatternAltitude?: number | null
+  sectionalChart?: string | null
+  distanceFromCity?: number | null
+  directionFromCity?: string | null
+  acreage?: number | null
+  artccBoundaryId?: string | null
+  artccResponsibleId?: string | null
+  notamFacility?: string | null
+  notamDService?: string | null
+  activationDate?: string | null
+  airportStatus?: string | null
+  arffCertification?: string | null
+  npiasAgreements?: string | null
+  airspaceAnalysis?: string | null
+  customsEntry?: string | null
+  customsLanding?: string | null
+  jointUse?: string | null
+  militaryRights?: string | null
+  fuelTypes?: string | null
+  airframeRepair?: string | null
+  engineRepair?: string | null
+  bottledOxygen?: string | null
+  bulkOxygen?: string | null
+  lightingSchedule?: string | null
+  beaconSchedule?: string | null
+  controlTower?: string | null
+  unicomFrequency?: string | null
+  ctafFrequency?: string | null
+  segmentedCircle?: string | null
+  beaconColor?: string | null
+  landingFee?: string | null
+  singleEngineCount?: number | null
+  multiEngineCount?: number | null
+  jetEngineCount?: number | null
+  helicopterCount?: number | null
+  gliderCount?: number | null
+  militaryCount?: number | null
+  ultralightCount?: number | null
+  annualCommercialOps?: number | null
+  annualCommuterOps?: number | null
+  annualAirTaxiOps?: number | null
+  annualGaLocalOps?: number | null
+  annualGaItinerantOps?: number | null
+  annualMilitaryOps?: number | null
+  annualOpsDate?: string | null
+  contractFuel?: string | null
+  storageFacilities?: string | null
+  transientStorageHangar?: boolean | null
+  transientStorageTiedown?: boolean | null
+  transientStorageBuoy?: boolean | null
+  otherServices?: string | null
+  windIndicator?: string | null
+  minOperationalNetwork?: string | null
+  name: string
+  city: string
+  state?: string | null
+  country?: string
+  fboName?: string | null
+  fboPhone?: string | null
+  fboWebsite?: string | null
+  websiteUrl?: string | null
+  transientParkingNotes?: string | null
+  transientParkingSource?: string | null
+  transientParkingConfidence?: string | null
+  transientParkingLastSyncAt?: Date | string | null
+  notes?: string | null
+  lastVerifiedAt?: Date | string | null
+  lastPoiSyncAt?: Date | string | null
+  nextPoiSyncAt?: Date | string | null
+  syncPriority?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accessFacts?: Prisma.AirportAccessFactCreateNestedManyWithoutAirportInput
+  pilotReviews?: Prisma.PilotReviewCreateNestedManyWithoutAirportInput
+  accessReports?: Prisma.PilotAccessReportCreateNestedManyWithoutAirportInput
+  fbos?: Prisma.AirportFboCreateNestedManyWithoutAirportInput
+}
+
+export type AirportUncheckedCreateWithoutPoiLinksInput = {
+  id?: number
+  code: string
+  faaCode?: string | null
+  icaoCode?: string | null
+  iataCode?: string | null
+  source?: $Enums.AirportSource
+  sourceDataset?: string | null
+  sourceRecordUpdatedAt?: Date | string | null
+  sourceRefreshedAt?: Date | string | null
+  facilityType?: string | null
+  ownershipType?: string | null
+  airportUse?: string | null
+  elevation?: number | null
+  siteNumber?: string | null
+  faaRegionCode?: string | null
+  stateName?: string | null
+  countyName?: string | null
+  countyState?: string | null
+  ownerName?: string | null
+  ownerPhone?: string | null
+  managerName?: string | null
+  managerPhone?: string | null
+  magVariation?: string | null
+  magVariationYear?: string | null
+  trafficPatternAltitude?: number | null
+  sectionalChart?: string | null
+  distanceFromCity?: number | null
+  directionFromCity?: string | null
+  acreage?: number | null
+  artccBoundaryId?: string | null
+  artccResponsibleId?: string | null
+  notamFacility?: string | null
+  notamDService?: string | null
+  activationDate?: string | null
+  airportStatus?: string | null
+  arffCertification?: string | null
+  npiasAgreements?: string | null
+  airspaceAnalysis?: string | null
+  customsEntry?: string | null
+  customsLanding?: string | null
+  jointUse?: string | null
+  militaryRights?: string | null
+  fuelTypes?: string | null
+  airframeRepair?: string | null
+  engineRepair?: string | null
+  bottledOxygen?: string | null
+  bulkOxygen?: string | null
+  lightingSchedule?: string | null
+  beaconSchedule?: string | null
+  controlTower?: string | null
+  unicomFrequency?: string | null
+  ctafFrequency?: string | null
+  segmentedCircle?: string | null
+  beaconColor?: string | null
+  landingFee?: string | null
+  singleEngineCount?: number | null
+  multiEngineCount?: number | null
+  jetEngineCount?: number | null
+  helicopterCount?: number | null
+  gliderCount?: number | null
+  militaryCount?: number | null
+  ultralightCount?: number | null
+  annualCommercialOps?: number | null
+  annualCommuterOps?: number | null
+  annualAirTaxiOps?: number | null
+  annualGaLocalOps?: number | null
+  annualGaItinerantOps?: number | null
+  annualMilitaryOps?: number | null
+  annualOpsDate?: string | null
+  contractFuel?: string | null
+  storageFacilities?: string | null
+  transientStorageHangar?: boolean | null
+  transientStorageTiedown?: boolean | null
+  transientStorageBuoy?: boolean | null
+  otherServices?: string | null
+  windIndicator?: string | null
+  minOperationalNetwork?: string | null
+  name: string
+  city: string
+  state?: string | null
+  country?: string
+  fboName?: string | null
+  fboPhone?: string | null
+  fboWebsite?: string | null
+  websiteUrl?: string | null
+  transientParkingNotes?: string | null
+  transientParkingSource?: string | null
+  transientParkingConfidence?: string | null
+  transientParkingLastSyncAt?: Date | string | null
+  notes?: string | null
+  lastVerifiedAt?: Date | string | null
+  lastPoiSyncAt?: Date | string | null
+  nextPoiSyncAt?: Date | string | null
+  syncPriority?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accessFacts?: Prisma.AirportAccessFactUncheckedCreateNestedManyWithoutAirportInput
+  pilotReviews?: Prisma.PilotReviewUncheckedCreateNestedManyWithoutAirportInput
+  accessReports?: Prisma.PilotAccessReportUncheckedCreateNestedManyWithoutAirportInput
+  fbos?: Prisma.AirportFboUncheckedCreateNestedManyWithoutAirportInput
+}
+
+export type AirportCreateOrConnectWithoutPoiLinksInput = {
+  where: Prisma.AirportWhereUniqueInput
+  create: Prisma.XOR<Prisma.AirportCreateWithoutPoiLinksInput, Prisma.AirportUncheckedCreateWithoutPoiLinksInput>
+}
+
+export type AirportUpsertWithoutPoiLinksInput = {
+  update: Prisma.XOR<Prisma.AirportUpdateWithoutPoiLinksInput, Prisma.AirportUncheckedUpdateWithoutPoiLinksInput>
+  create: Prisma.XOR<Prisma.AirportCreateWithoutPoiLinksInput, Prisma.AirportUncheckedCreateWithoutPoiLinksInput>
+  where?: Prisma.AirportWhereInput
 }
 
 export type AirportUpdateToOneWithWhereWithoutPoiLinksInput = {
@@ -2258,6 +2925,9 @@ export type AirportUpdateWithoutPoiLinksInput = {
   annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2268,9 +2938,12 @@ export type AirportUpdateWithoutPoiLinksInput = {
   fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rampLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  rampLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2280,6 +2953,7 @@ export type AirportUpdateWithoutPoiLinksInput = {
   accessFacts?: Prisma.AirportAccessFactUpdateManyWithoutAirportNestedInput
   pilotReviews?: Prisma.PilotReviewUpdateManyWithoutAirportNestedInput
   accessReports?: Prisma.PilotAccessReportUpdateManyWithoutAirportNestedInput
+  fbos?: Prisma.AirportFboUpdateManyWithoutAirportNestedInput
 }
 
 export type AirportUncheckedUpdateWithoutPoiLinksInput = {
@@ -2354,6 +3028,9 @@ export type AirportUncheckedUpdateWithoutPoiLinksInput = {
   annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2364,9 +3041,12 @@ export type AirportUncheckedUpdateWithoutPoiLinksInput = {
   fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rampLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  rampLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2376,6 +3056,223 @@ export type AirportUncheckedUpdateWithoutPoiLinksInput = {
   accessFacts?: Prisma.AirportAccessFactUncheckedUpdateManyWithoutAirportNestedInput
   pilotReviews?: Prisma.PilotReviewUncheckedUpdateManyWithoutAirportNestedInput
   accessReports?: Prisma.PilotAccessReportUncheckedUpdateManyWithoutAirportNestedInput
+  fbos?: Prisma.AirportFboUncheckedUpdateManyWithoutAirportNestedInput
+}
+
+export type AirportCreateWithoutAccessFactsInput = {
+  code: string
+  faaCode?: string | null
+  icaoCode?: string | null
+  iataCode?: string | null
+  source?: $Enums.AirportSource
+  sourceDataset?: string | null
+  sourceRecordUpdatedAt?: Date | string | null
+  sourceRefreshedAt?: Date | string | null
+  facilityType?: string | null
+  ownershipType?: string | null
+  airportUse?: string | null
+  elevation?: number | null
+  siteNumber?: string | null
+  faaRegionCode?: string | null
+  stateName?: string | null
+  countyName?: string | null
+  countyState?: string | null
+  ownerName?: string | null
+  ownerPhone?: string | null
+  managerName?: string | null
+  managerPhone?: string | null
+  magVariation?: string | null
+  magVariationYear?: string | null
+  trafficPatternAltitude?: number | null
+  sectionalChart?: string | null
+  distanceFromCity?: number | null
+  directionFromCity?: string | null
+  acreage?: number | null
+  artccBoundaryId?: string | null
+  artccResponsibleId?: string | null
+  notamFacility?: string | null
+  notamDService?: string | null
+  activationDate?: string | null
+  airportStatus?: string | null
+  arffCertification?: string | null
+  npiasAgreements?: string | null
+  airspaceAnalysis?: string | null
+  customsEntry?: string | null
+  customsLanding?: string | null
+  jointUse?: string | null
+  militaryRights?: string | null
+  fuelTypes?: string | null
+  airframeRepair?: string | null
+  engineRepair?: string | null
+  bottledOxygen?: string | null
+  bulkOxygen?: string | null
+  lightingSchedule?: string | null
+  beaconSchedule?: string | null
+  controlTower?: string | null
+  unicomFrequency?: string | null
+  ctafFrequency?: string | null
+  segmentedCircle?: string | null
+  beaconColor?: string | null
+  landingFee?: string | null
+  singleEngineCount?: number | null
+  multiEngineCount?: number | null
+  jetEngineCount?: number | null
+  helicopterCount?: number | null
+  gliderCount?: number | null
+  militaryCount?: number | null
+  ultralightCount?: number | null
+  annualCommercialOps?: number | null
+  annualCommuterOps?: number | null
+  annualAirTaxiOps?: number | null
+  annualGaLocalOps?: number | null
+  annualGaItinerantOps?: number | null
+  annualMilitaryOps?: number | null
+  annualOpsDate?: string | null
+  contractFuel?: string | null
+  storageFacilities?: string | null
+  transientStorageHangar?: boolean | null
+  transientStorageTiedown?: boolean | null
+  transientStorageBuoy?: boolean | null
+  otherServices?: string | null
+  windIndicator?: string | null
+  minOperationalNetwork?: string | null
+  name: string
+  city: string
+  state?: string | null
+  country?: string
+  fboName?: string | null
+  fboPhone?: string | null
+  fboWebsite?: string | null
+  websiteUrl?: string | null
+  transientParkingNotes?: string | null
+  transientParkingSource?: string | null
+  transientParkingConfidence?: string | null
+  transientParkingLastSyncAt?: Date | string | null
+  notes?: string | null
+  lastVerifiedAt?: Date | string | null
+  lastPoiSyncAt?: Date | string | null
+  nextPoiSyncAt?: Date | string | null
+  syncPriority?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  poiLinks?: Prisma.AirportPoiCreateNestedManyWithoutAirportInput
+  pilotReviews?: Prisma.PilotReviewCreateNestedManyWithoutAirportInput
+  accessReports?: Prisma.PilotAccessReportCreateNestedManyWithoutAirportInput
+  fbos?: Prisma.AirportFboCreateNestedManyWithoutAirportInput
+}
+
+export type AirportUncheckedCreateWithoutAccessFactsInput = {
+  id?: number
+  code: string
+  faaCode?: string | null
+  icaoCode?: string | null
+  iataCode?: string | null
+  source?: $Enums.AirportSource
+  sourceDataset?: string | null
+  sourceRecordUpdatedAt?: Date | string | null
+  sourceRefreshedAt?: Date | string | null
+  facilityType?: string | null
+  ownershipType?: string | null
+  airportUse?: string | null
+  elevation?: number | null
+  siteNumber?: string | null
+  faaRegionCode?: string | null
+  stateName?: string | null
+  countyName?: string | null
+  countyState?: string | null
+  ownerName?: string | null
+  ownerPhone?: string | null
+  managerName?: string | null
+  managerPhone?: string | null
+  magVariation?: string | null
+  magVariationYear?: string | null
+  trafficPatternAltitude?: number | null
+  sectionalChart?: string | null
+  distanceFromCity?: number | null
+  directionFromCity?: string | null
+  acreage?: number | null
+  artccBoundaryId?: string | null
+  artccResponsibleId?: string | null
+  notamFacility?: string | null
+  notamDService?: string | null
+  activationDate?: string | null
+  airportStatus?: string | null
+  arffCertification?: string | null
+  npiasAgreements?: string | null
+  airspaceAnalysis?: string | null
+  customsEntry?: string | null
+  customsLanding?: string | null
+  jointUse?: string | null
+  militaryRights?: string | null
+  fuelTypes?: string | null
+  airframeRepair?: string | null
+  engineRepair?: string | null
+  bottledOxygen?: string | null
+  bulkOxygen?: string | null
+  lightingSchedule?: string | null
+  beaconSchedule?: string | null
+  controlTower?: string | null
+  unicomFrequency?: string | null
+  ctafFrequency?: string | null
+  segmentedCircle?: string | null
+  beaconColor?: string | null
+  landingFee?: string | null
+  singleEngineCount?: number | null
+  multiEngineCount?: number | null
+  jetEngineCount?: number | null
+  helicopterCount?: number | null
+  gliderCount?: number | null
+  militaryCount?: number | null
+  ultralightCount?: number | null
+  annualCommercialOps?: number | null
+  annualCommuterOps?: number | null
+  annualAirTaxiOps?: number | null
+  annualGaLocalOps?: number | null
+  annualGaItinerantOps?: number | null
+  annualMilitaryOps?: number | null
+  annualOpsDate?: string | null
+  contractFuel?: string | null
+  storageFacilities?: string | null
+  transientStorageHangar?: boolean | null
+  transientStorageTiedown?: boolean | null
+  transientStorageBuoy?: boolean | null
+  otherServices?: string | null
+  windIndicator?: string | null
+  minOperationalNetwork?: string | null
+  name: string
+  city: string
+  state?: string | null
+  country?: string
+  fboName?: string | null
+  fboPhone?: string | null
+  fboWebsite?: string | null
+  websiteUrl?: string | null
+  transientParkingNotes?: string | null
+  transientParkingSource?: string | null
+  transientParkingConfidence?: string | null
+  transientParkingLastSyncAt?: Date | string | null
+  notes?: string | null
+  lastVerifiedAt?: Date | string | null
+  lastPoiSyncAt?: Date | string | null
+  nextPoiSyncAt?: Date | string | null
+  syncPriority?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  poiLinks?: Prisma.AirportPoiUncheckedCreateNestedManyWithoutAirportInput
+  pilotReviews?: Prisma.PilotReviewUncheckedCreateNestedManyWithoutAirportInput
+  accessReports?: Prisma.PilotAccessReportUncheckedCreateNestedManyWithoutAirportInput
+  fbos?: Prisma.AirportFboUncheckedCreateNestedManyWithoutAirportInput
+}
+
+export type AirportCreateOrConnectWithoutAccessFactsInput = {
+  where: Prisma.AirportWhereUniqueInput
+  create: Prisma.XOR<Prisma.AirportCreateWithoutAccessFactsInput, Prisma.AirportUncheckedCreateWithoutAccessFactsInput>
+}
+
+export type AirportUpsertWithoutAccessFactsInput = {
+  update: Prisma.XOR<Prisma.AirportUpdateWithoutAccessFactsInput, Prisma.AirportUncheckedUpdateWithoutAccessFactsInput>
+  create: Prisma.XOR<Prisma.AirportCreateWithoutAccessFactsInput, Prisma.AirportUncheckedCreateWithoutAccessFactsInput>
+  where?: Prisma.AirportWhereInput
 }
 
 export type AirportUpdateToOneWithWhereWithoutAccessFactsInput = {
@@ -2454,6 +3351,9 @@ export type AirportUpdateWithoutAccessFactsInput = {
   annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2464,9 +3364,12 @@ export type AirportUpdateWithoutAccessFactsInput = {
   fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rampLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  rampLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2476,6 +3379,7 @@ export type AirportUpdateWithoutAccessFactsInput = {
   poiLinks?: Prisma.AirportPoiUpdateManyWithoutAirportNestedInput
   pilotReviews?: Prisma.PilotReviewUpdateManyWithoutAirportNestedInput
   accessReports?: Prisma.PilotAccessReportUpdateManyWithoutAirportNestedInput
+  fbos?: Prisma.AirportFboUpdateManyWithoutAirportNestedInput
 }
 
 export type AirportUncheckedUpdateWithoutAccessFactsInput = {
@@ -2550,6 +3454,9 @@ export type AirportUncheckedUpdateWithoutAccessFactsInput = {
   annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2560,9 +3467,12 @@ export type AirportUncheckedUpdateWithoutAccessFactsInput = {
   fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rampLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  rampLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2572,6 +3482,223 @@ export type AirportUncheckedUpdateWithoutAccessFactsInput = {
   poiLinks?: Prisma.AirportPoiUncheckedUpdateManyWithoutAirportNestedInput
   pilotReviews?: Prisma.PilotReviewUncheckedUpdateManyWithoutAirportNestedInput
   accessReports?: Prisma.PilotAccessReportUncheckedUpdateManyWithoutAirportNestedInput
+  fbos?: Prisma.AirportFboUncheckedUpdateManyWithoutAirportNestedInput
+}
+
+export type AirportCreateWithoutPilotReviewsInput = {
+  code: string
+  faaCode?: string | null
+  icaoCode?: string | null
+  iataCode?: string | null
+  source?: $Enums.AirportSource
+  sourceDataset?: string | null
+  sourceRecordUpdatedAt?: Date | string | null
+  sourceRefreshedAt?: Date | string | null
+  facilityType?: string | null
+  ownershipType?: string | null
+  airportUse?: string | null
+  elevation?: number | null
+  siteNumber?: string | null
+  faaRegionCode?: string | null
+  stateName?: string | null
+  countyName?: string | null
+  countyState?: string | null
+  ownerName?: string | null
+  ownerPhone?: string | null
+  managerName?: string | null
+  managerPhone?: string | null
+  magVariation?: string | null
+  magVariationYear?: string | null
+  trafficPatternAltitude?: number | null
+  sectionalChart?: string | null
+  distanceFromCity?: number | null
+  directionFromCity?: string | null
+  acreage?: number | null
+  artccBoundaryId?: string | null
+  artccResponsibleId?: string | null
+  notamFacility?: string | null
+  notamDService?: string | null
+  activationDate?: string | null
+  airportStatus?: string | null
+  arffCertification?: string | null
+  npiasAgreements?: string | null
+  airspaceAnalysis?: string | null
+  customsEntry?: string | null
+  customsLanding?: string | null
+  jointUse?: string | null
+  militaryRights?: string | null
+  fuelTypes?: string | null
+  airframeRepair?: string | null
+  engineRepair?: string | null
+  bottledOxygen?: string | null
+  bulkOxygen?: string | null
+  lightingSchedule?: string | null
+  beaconSchedule?: string | null
+  controlTower?: string | null
+  unicomFrequency?: string | null
+  ctafFrequency?: string | null
+  segmentedCircle?: string | null
+  beaconColor?: string | null
+  landingFee?: string | null
+  singleEngineCount?: number | null
+  multiEngineCount?: number | null
+  jetEngineCount?: number | null
+  helicopterCount?: number | null
+  gliderCount?: number | null
+  militaryCount?: number | null
+  ultralightCount?: number | null
+  annualCommercialOps?: number | null
+  annualCommuterOps?: number | null
+  annualAirTaxiOps?: number | null
+  annualGaLocalOps?: number | null
+  annualGaItinerantOps?: number | null
+  annualMilitaryOps?: number | null
+  annualOpsDate?: string | null
+  contractFuel?: string | null
+  storageFacilities?: string | null
+  transientStorageHangar?: boolean | null
+  transientStorageTiedown?: boolean | null
+  transientStorageBuoy?: boolean | null
+  otherServices?: string | null
+  windIndicator?: string | null
+  minOperationalNetwork?: string | null
+  name: string
+  city: string
+  state?: string | null
+  country?: string
+  fboName?: string | null
+  fboPhone?: string | null
+  fboWebsite?: string | null
+  websiteUrl?: string | null
+  transientParkingNotes?: string | null
+  transientParkingSource?: string | null
+  transientParkingConfidence?: string | null
+  transientParkingLastSyncAt?: Date | string | null
+  notes?: string | null
+  lastVerifiedAt?: Date | string | null
+  lastPoiSyncAt?: Date | string | null
+  nextPoiSyncAt?: Date | string | null
+  syncPriority?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accessFacts?: Prisma.AirportAccessFactCreateNestedManyWithoutAirportInput
+  poiLinks?: Prisma.AirportPoiCreateNestedManyWithoutAirportInput
+  accessReports?: Prisma.PilotAccessReportCreateNestedManyWithoutAirportInput
+  fbos?: Prisma.AirportFboCreateNestedManyWithoutAirportInput
+}
+
+export type AirportUncheckedCreateWithoutPilotReviewsInput = {
+  id?: number
+  code: string
+  faaCode?: string | null
+  icaoCode?: string | null
+  iataCode?: string | null
+  source?: $Enums.AirportSource
+  sourceDataset?: string | null
+  sourceRecordUpdatedAt?: Date | string | null
+  sourceRefreshedAt?: Date | string | null
+  facilityType?: string | null
+  ownershipType?: string | null
+  airportUse?: string | null
+  elevation?: number | null
+  siteNumber?: string | null
+  faaRegionCode?: string | null
+  stateName?: string | null
+  countyName?: string | null
+  countyState?: string | null
+  ownerName?: string | null
+  ownerPhone?: string | null
+  managerName?: string | null
+  managerPhone?: string | null
+  magVariation?: string | null
+  magVariationYear?: string | null
+  trafficPatternAltitude?: number | null
+  sectionalChart?: string | null
+  distanceFromCity?: number | null
+  directionFromCity?: string | null
+  acreage?: number | null
+  artccBoundaryId?: string | null
+  artccResponsibleId?: string | null
+  notamFacility?: string | null
+  notamDService?: string | null
+  activationDate?: string | null
+  airportStatus?: string | null
+  arffCertification?: string | null
+  npiasAgreements?: string | null
+  airspaceAnalysis?: string | null
+  customsEntry?: string | null
+  customsLanding?: string | null
+  jointUse?: string | null
+  militaryRights?: string | null
+  fuelTypes?: string | null
+  airframeRepair?: string | null
+  engineRepair?: string | null
+  bottledOxygen?: string | null
+  bulkOxygen?: string | null
+  lightingSchedule?: string | null
+  beaconSchedule?: string | null
+  controlTower?: string | null
+  unicomFrequency?: string | null
+  ctafFrequency?: string | null
+  segmentedCircle?: string | null
+  beaconColor?: string | null
+  landingFee?: string | null
+  singleEngineCount?: number | null
+  multiEngineCount?: number | null
+  jetEngineCount?: number | null
+  helicopterCount?: number | null
+  gliderCount?: number | null
+  militaryCount?: number | null
+  ultralightCount?: number | null
+  annualCommercialOps?: number | null
+  annualCommuterOps?: number | null
+  annualAirTaxiOps?: number | null
+  annualGaLocalOps?: number | null
+  annualGaItinerantOps?: number | null
+  annualMilitaryOps?: number | null
+  annualOpsDate?: string | null
+  contractFuel?: string | null
+  storageFacilities?: string | null
+  transientStorageHangar?: boolean | null
+  transientStorageTiedown?: boolean | null
+  transientStorageBuoy?: boolean | null
+  otherServices?: string | null
+  windIndicator?: string | null
+  minOperationalNetwork?: string | null
+  name: string
+  city: string
+  state?: string | null
+  country?: string
+  fboName?: string | null
+  fboPhone?: string | null
+  fboWebsite?: string | null
+  websiteUrl?: string | null
+  transientParkingNotes?: string | null
+  transientParkingSource?: string | null
+  transientParkingConfidence?: string | null
+  transientParkingLastSyncAt?: Date | string | null
+  notes?: string | null
+  lastVerifiedAt?: Date | string | null
+  lastPoiSyncAt?: Date | string | null
+  nextPoiSyncAt?: Date | string | null
+  syncPriority?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accessFacts?: Prisma.AirportAccessFactUncheckedCreateNestedManyWithoutAirportInput
+  poiLinks?: Prisma.AirportPoiUncheckedCreateNestedManyWithoutAirportInput
+  accessReports?: Prisma.PilotAccessReportUncheckedCreateNestedManyWithoutAirportInput
+  fbos?: Prisma.AirportFboUncheckedCreateNestedManyWithoutAirportInput
+}
+
+export type AirportCreateOrConnectWithoutPilotReviewsInput = {
+  where: Prisma.AirportWhereUniqueInput
+  create: Prisma.XOR<Prisma.AirportCreateWithoutPilotReviewsInput, Prisma.AirportUncheckedCreateWithoutPilotReviewsInput>
+}
+
+export type AirportUpsertWithoutPilotReviewsInput = {
+  update: Prisma.XOR<Prisma.AirportUpdateWithoutPilotReviewsInput, Prisma.AirportUncheckedUpdateWithoutPilotReviewsInput>
+  create: Prisma.XOR<Prisma.AirportCreateWithoutPilotReviewsInput, Prisma.AirportUncheckedCreateWithoutPilotReviewsInput>
+  where?: Prisma.AirportWhereInput
 }
 
 export type AirportUpdateToOneWithWhereWithoutPilotReviewsInput = {
@@ -2650,6 +3777,9 @@ export type AirportUpdateWithoutPilotReviewsInput = {
   annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2660,9 +3790,12 @@ export type AirportUpdateWithoutPilotReviewsInput = {
   fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rampLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  rampLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2672,6 +3805,7 @@ export type AirportUpdateWithoutPilotReviewsInput = {
   accessFacts?: Prisma.AirportAccessFactUpdateManyWithoutAirportNestedInput
   poiLinks?: Prisma.AirportPoiUpdateManyWithoutAirportNestedInput
   accessReports?: Prisma.PilotAccessReportUpdateManyWithoutAirportNestedInput
+  fbos?: Prisma.AirportFboUpdateManyWithoutAirportNestedInput
 }
 
 export type AirportUncheckedUpdateWithoutPilotReviewsInput = {
@@ -2746,6 +3880,9 @@ export type AirportUncheckedUpdateWithoutPilotReviewsInput = {
   annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2756,9 +3893,12 @@ export type AirportUncheckedUpdateWithoutPilotReviewsInput = {
   fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rampLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  rampLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2768,6 +3908,223 @@ export type AirportUncheckedUpdateWithoutPilotReviewsInput = {
   accessFacts?: Prisma.AirportAccessFactUncheckedUpdateManyWithoutAirportNestedInput
   poiLinks?: Prisma.AirportPoiUncheckedUpdateManyWithoutAirportNestedInput
   accessReports?: Prisma.PilotAccessReportUncheckedUpdateManyWithoutAirportNestedInput
+  fbos?: Prisma.AirportFboUncheckedUpdateManyWithoutAirportNestedInput
+}
+
+export type AirportCreateWithoutAccessReportsInput = {
+  code: string
+  faaCode?: string | null
+  icaoCode?: string | null
+  iataCode?: string | null
+  source?: $Enums.AirportSource
+  sourceDataset?: string | null
+  sourceRecordUpdatedAt?: Date | string | null
+  sourceRefreshedAt?: Date | string | null
+  facilityType?: string | null
+  ownershipType?: string | null
+  airportUse?: string | null
+  elevation?: number | null
+  siteNumber?: string | null
+  faaRegionCode?: string | null
+  stateName?: string | null
+  countyName?: string | null
+  countyState?: string | null
+  ownerName?: string | null
+  ownerPhone?: string | null
+  managerName?: string | null
+  managerPhone?: string | null
+  magVariation?: string | null
+  magVariationYear?: string | null
+  trafficPatternAltitude?: number | null
+  sectionalChart?: string | null
+  distanceFromCity?: number | null
+  directionFromCity?: string | null
+  acreage?: number | null
+  artccBoundaryId?: string | null
+  artccResponsibleId?: string | null
+  notamFacility?: string | null
+  notamDService?: string | null
+  activationDate?: string | null
+  airportStatus?: string | null
+  arffCertification?: string | null
+  npiasAgreements?: string | null
+  airspaceAnalysis?: string | null
+  customsEntry?: string | null
+  customsLanding?: string | null
+  jointUse?: string | null
+  militaryRights?: string | null
+  fuelTypes?: string | null
+  airframeRepair?: string | null
+  engineRepair?: string | null
+  bottledOxygen?: string | null
+  bulkOxygen?: string | null
+  lightingSchedule?: string | null
+  beaconSchedule?: string | null
+  controlTower?: string | null
+  unicomFrequency?: string | null
+  ctafFrequency?: string | null
+  segmentedCircle?: string | null
+  beaconColor?: string | null
+  landingFee?: string | null
+  singleEngineCount?: number | null
+  multiEngineCount?: number | null
+  jetEngineCount?: number | null
+  helicopterCount?: number | null
+  gliderCount?: number | null
+  militaryCount?: number | null
+  ultralightCount?: number | null
+  annualCommercialOps?: number | null
+  annualCommuterOps?: number | null
+  annualAirTaxiOps?: number | null
+  annualGaLocalOps?: number | null
+  annualGaItinerantOps?: number | null
+  annualMilitaryOps?: number | null
+  annualOpsDate?: string | null
+  contractFuel?: string | null
+  storageFacilities?: string | null
+  transientStorageHangar?: boolean | null
+  transientStorageTiedown?: boolean | null
+  transientStorageBuoy?: boolean | null
+  otherServices?: string | null
+  windIndicator?: string | null
+  minOperationalNetwork?: string | null
+  name: string
+  city: string
+  state?: string | null
+  country?: string
+  fboName?: string | null
+  fboPhone?: string | null
+  fboWebsite?: string | null
+  websiteUrl?: string | null
+  transientParkingNotes?: string | null
+  transientParkingSource?: string | null
+  transientParkingConfidence?: string | null
+  transientParkingLastSyncAt?: Date | string | null
+  notes?: string | null
+  lastVerifiedAt?: Date | string | null
+  lastPoiSyncAt?: Date | string | null
+  nextPoiSyncAt?: Date | string | null
+  syncPriority?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accessFacts?: Prisma.AirportAccessFactCreateNestedManyWithoutAirportInput
+  poiLinks?: Prisma.AirportPoiCreateNestedManyWithoutAirportInput
+  pilotReviews?: Prisma.PilotReviewCreateNestedManyWithoutAirportInput
+  fbos?: Prisma.AirportFboCreateNestedManyWithoutAirportInput
+}
+
+export type AirportUncheckedCreateWithoutAccessReportsInput = {
+  id?: number
+  code: string
+  faaCode?: string | null
+  icaoCode?: string | null
+  iataCode?: string | null
+  source?: $Enums.AirportSource
+  sourceDataset?: string | null
+  sourceRecordUpdatedAt?: Date | string | null
+  sourceRefreshedAt?: Date | string | null
+  facilityType?: string | null
+  ownershipType?: string | null
+  airportUse?: string | null
+  elevation?: number | null
+  siteNumber?: string | null
+  faaRegionCode?: string | null
+  stateName?: string | null
+  countyName?: string | null
+  countyState?: string | null
+  ownerName?: string | null
+  ownerPhone?: string | null
+  managerName?: string | null
+  managerPhone?: string | null
+  magVariation?: string | null
+  magVariationYear?: string | null
+  trafficPatternAltitude?: number | null
+  sectionalChart?: string | null
+  distanceFromCity?: number | null
+  directionFromCity?: string | null
+  acreage?: number | null
+  artccBoundaryId?: string | null
+  artccResponsibleId?: string | null
+  notamFacility?: string | null
+  notamDService?: string | null
+  activationDate?: string | null
+  airportStatus?: string | null
+  arffCertification?: string | null
+  npiasAgreements?: string | null
+  airspaceAnalysis?: string | null
+  customsEntry?: string | null
+  customsLanding?: string | null
+  jointUse?: string | null
+  militaryRights?: string | null
+  fuelTypes?: string | null
+  airframeRepair?: string | null
+  engineRepair?: string | null
+  bottledOxygen?: string | null
+  bulkOxygen?: string | null
+  lightingSchedule?: string | null
+  beaconSchedule?: string | null
+  controlTower?: string | null
+  unicomFrequency?: string | null
+  ctafFrequency?: string | null
+  segmentedCircle?: string | null
+  beaconColor?: string | null
+  landingFee?: string | null
+  singleEngineCount?: number | null
+  multiEngineCount?: number | null
+  jetEngineCount?: number | null
+  helicopterCount?: number | null
+  gliderCount?: number | null
+  militaryCount?: number | null
+  ultralightCount?: number | null
+  annualCommercialOps?: number | null
+  annualCommuterOps?: number | null
+  annualAirTaxiOps?: number | null
+  annualGaLocalOps?: number | null
+  annualGaItinerantOps?: number | null
+  annualMilitaryOps?: number | null
+  annualOpsDate?: string | null
+  contractFuel?: string | null
+  storageFacilities?: string | null
+  transientStorageHangar?: boolean | null
+  transientStorageTiedown?: boolean | null
+  transientStorageBuoy?: boolean | null
+  otherServices?: string | null
+  windIndicator?: string | null
+  minOperationalNetwork?: string | null
+  name: string
+  city: string
+  state?: string | null
+  country?: string
+  fboName?: string | null
+  fboPhone?: string | null
+  fboWebsite?: string | null
+  websiteUrl?: string | null
+  transientParkingNotes?: string | null
+  transientParkingSource?: string | null
+  transientParkingConfidence?: string | null
+  transientParkingLastSyncAt?: Date | string | null
+  notes?: string | null
+  lastVerifiedAt?: Date | string | null
+  lastPoiSyncAt?: Date | string | null
+  nextPoiSyncAt?: Date | string | null
+  syncPriority?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accessFacts?: Prisma.AirportAccessFactUncheckedCreateNestedManyWithoutAirportInput
+  poiLinks?: Prisma.AirportPoiUncheckedCreateNestedManyWithoutAirportInput
+  pilotReviews?: Prisma.PilotReviewUncheckedCreateNestedManyWithoutAirportInput
+  fbos?: Prisma.AirportFboUncheckedCreateNestedManyWithoutAirportInput
+}
+
+export type AirportCreateOrConnectWithoutAccessReportsInput = {
+  where: Prisma.AirportWhereUniqueInput
+  create: Prisma.XOR<Prisma.AirportCreateWithoutAccessReportsInput, Prisma.AirportUncheckedCreateWithoutAccessReportsInput>
+}
+
+export type AirportUpsertWithoutAccessReportsInput = {
+  update: Prisma.XOR<Prisma.AirportUpdateWithoutAccessReportsInput, Prisma.AirportUncheckedUpdateWithoutAccessReportsInput>
+  create: Prisma.XOR<Prisma.AirportCreateWithoutAccessReportsInput, Prisma.AirportUncheckedCreateWithoutAccessReportsInput>
+  where?: Prisma.AirportWhereInput
 }
 
 export type AirportUpdateToOneWithWhereWithoutAccessReportsInput = {
@@ -2846,6 +4203,9 @@ export type AirportUpdateWithoutAccessReportsInput = {
   annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2856,9 +4216,12 @@ export type AirportUpdateWithoutAccessReportsInput = {
   fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rampLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  rampLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2868,6 +4231,7 @@ export type AirportUpdateWithoutAccessReportsInput = {
   accessFacts?: Prisma.AirportAccessFactUpdateManyWithoutAirportNestedInput
   poiLinks?: Prisma.AirportPoiUpdateManyWithoutAirportNestedInput
   pilotReviews?: Prisma.PilotReviewUpdateManyWithoutAirportNestedInput
+  fbos?: Prisma.AirportFboUpdateManyWithoutAirportNestedInput
 }
 
 export type AirportUncheckedUpdateWithoutAccessReportsInput = {
@@ -2942,6 +4306,9 @@ export type AirportUncheckedUpdateWithoutAccessReportsInput = {
   annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2952,9 +4319,12 @@ export type AirportUncheckedUpdateWithoutAccessReportsInput = {
   fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rampLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  rampLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2964,6 +4334,433 @@ export type AirportUncheckedUpdateWithoutAccessReportsInput = {
   accessFacts?: Prisma.AirportAccessFactUncheckedUpdateManyWithoutAirportNestedInput
   poiLinks?: Prisma.AirportPoiUncheckedUpdateManyWithoutAirportNestedInput
   pilotReviews?: Prisma.PilotReviewUncheckedUpdateManyWithoutAirportNestedInput
+  fbos?: Prisma.AirportFboUncheckedUpdateManyWithoutAirportNestedInput
+}
+
+export type AirportCreateWithoutFbosInput = {
+  code: string
+  faaCode?: string | null
+  icaoCode?: string | null
+  iataCode?: string | null
+  source?: $Enums.AirportSource
+  sourceDataset?: string | null
+  sourceRecordUpdatedAt?: Date | string | null
+  sourceRefreshedAt?: Date | string | null
+  facilityType?: string | null
+  ownershipType?: string | null
+  airportUse?: string | null
+  elevation?: number | null
+  siteNumber?: string | null
+  faaRegionCode?: string | null
+  stateName?: string | null
+  countyName?: string | null
+  countyState?: string | null
+  ownerName?: string | null
+  ownerPhone?: string | null
+  managerName?: string | null
+  managerPhone?: string | null
+  magVariation?: string | null
+  magVariationYear?: string | null
+  trafficPatternAltitude?: number | null
+  sectionalChart?: string | null
+  distanceFromCity?: number | null
+  directionFromCity?: string | null
+  acreage?: number | null
+  artccBoundaryId?: string | null
+  artccResponsibleId?: string | null
+  notamFacility?: string | null
+  notamDService?: string | null
+  activationDate?: string | null
+  airportStatus?: string | null
+  arffCertification?: string | null
+  npiasAgreements?: string | null
+  airspaceAnalysis?: string | null
+  customsEntry?: string | null
+  customsLanding?: string | null
+  jointUse?: string | null
+  militaryRights?: string | null
+  fuelTypes?: string | null
+  airframeRepair?: string | null
+  engineRepair?: string | null
+  bottledOxygen?: string | null
+  bulkOxygen?: string | null
+  lightingSchedule?: string | null
+  beaconSchedule?: string | null
+  controlTower?: string | null
+  unicomFrequency?: string | null
+  ctafFrequency?: string | null
+  segmentedCircle?: string | null
+  beaconColor?: string | null
+  landingFee?: string | null
+  singleEngineCount?: number | null
+  multiEngineCount?: number | null
+  jetEngineCount?: number | null
+  helicopterCount?: number | null
+  gliderCount?: number | null
+  militaryCount?: number | null
+  ultralightCount?: number | null
+  annualCommercialOps?: number | null
+  annualCommuterOps?: number | null
+  annualAirTaxiOps?: number | null
+  annualGaLocalOps?: number | null
+  annualGaItinerantOps?: number | null
+  annualMilitaryOps?: number | null
+  annualOpsDate?: string | null
+  contractFuel?: string | null
+  storageFacilities?: string | null
+  transientStorageHangar?: boolean | null
+  transientStorageTiedown?: boolean | null
+  transientStorageBuoy?: boolean | null
+  otherServices?: string | null
+  windIndicator?: string | null
+  minOperationalNetwork?: string | null
+  name: string
+  city: string
+  state?: string | null
+  country?: string
+  fboName?: string | null
+  fboPhone?: string | null
+  fboWebsite?: string | null
+  websiteUrl?: string | null
+  transientParkingNotes?: string | null
+  transientParkingSource?: string | null
+  transientParkingConfidence?: string | null
+  transientParkingLastSyncAt?: Date | string | null
+  notes?: string | null
+  lastVerifiedAt?: Date | string | null
+  lastPoiSyncAt?: Date | string | null
+  nextPoiSyncAt?: Date | string | null
+  syncPriority?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accessFacts?: Prisma.AirportAccessFactCreateNestedManyWithoutAirportInput
+  poiLinks?: Prisma.AirportPoiCreateNestedManyWithoutAirportInput
+  pilotReviews?: Prisma.PilotReviewCreateNestedManyWithoutAirportInput
+  accessReports?: Prisma.PilotAccessReportCreateNestedManyWithoutAirportInput
+}
+
+export type AirportUncheckedCreateWithoutFbosInput = {
+  id?: number
+  code: string
+  faaCode?: string | null
+  icaoCode?: string | null
+  iataCode?: string | null
+  source?: $Enums.AirportSource
+  sourceDataset?: string | null
+  sourceRecordUpdatedAt?: Date | string | null
+  sourceRefreshedAt?: Date | string | null
+  facilityType?: string | null
+  ownershipType?: string | null
+  airportUse?: string | null
+  elevation?: number | null
+  siteNumber?: string | null
+  faaRegionCode?: string | null
+  stateName?: string | null
+  countyName?: string | null
+  countyState?: string | null
+  ownerName?: string | null
+  ownerPhone?: string | null
+  managerName?: string | null
+  managerPhone?: string | null
+  magVariation?: string | null
+  magVariationYear?: string | null
+  trafficPatternAltitude?: number | null
+  sectionalChart?: string | null
+  distanceFromCity?: number | null
+  directionFromCity?: string | null
+  acreage?: number | null
+  artccBoundaryId?: string | null
+  artccResponsibleId?: string | null
+  notamFacility?: string | null
+  notamDService?: string | null
+  activationDate?: string | null
+  airportStatus?: string | null
+  arffCertification?: string | null
+  npiasAgreements?: string | null
+  airspaceAnalysis?: string | null
+  customsEntry?: string | null
+  customsLanding?: string | null
+  jointUse?: string | null
+  militaryRights?: string | null
+  fuelTypes?: string | null
+  airframeRepair?: string | null
+  engineRepair?: string | null
+  bottledOxygen?: string | null
+  bulkOxygen?: string | null
+  lightingSchedule?: string | null
+  beaconSchedule?: string | null
+  controlTower?: string | null
+  unicomFrequency?: string | null
+  ctafFrequency?: string | null
+  segmentedCircle?: string | null
+  beaconColor?: string | null
+  landingFee?: string | null
+  singleEngineCount?: number | null
+  multiEngineCount?: number | null
+  jetEngineCount?: number | null
+  helicopterCount?: number | null
+  gliderCount?: number | null
+  militaryCount?: number | null
+  ultralightCount?: number | null
+  annualCommercialOps?: number | null
+  annualCommuterOps?: number | null
+  annualAirTaxiOps?: number | null
+  annualGaLocalOps?: number | null
+  annualGaItinerantOps?: number | null
+  annualMilitaryOps?: number | null
+  annualOpsDate?: string | null
+  contractFuel?: string | null
+  storageFacilities?: string | null
+  transientStorageHangar?: boolean | null
+  transientStorageTiedown?: boolean | null
+  transientStorageBuoy?: boolean | null
+  otherServices?: string | null
+  windIndicator?: string | null
+  minOperationalNetwork?: string | null
+  name: string
+  city: string
+  state?: string | null
+  country?: string
+  fboName?: string | null
+  fboPhone?: string | null
+  fboWebsite?: string | null
+  websiteUrl?: string | null
+  transientParkingNotes?: string | null
+  transientParkingSource?: string | null
+  transientParkingConfidence?: string | null
+  transientParkingLastSyncAt?: Date | string | null
+  notes?: string | null
+  lastVerifiedAt?: Date | string | null
+  lastPoiSyncAt?: Date | string | null
+  nextPoiSyncAt?: Date | string | null
+  syncPriority?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accessFacts?: Prisma.AirportAccessFactUncheckedCreateNestedManyWithoutAirportInput
+  poiLinks?: Prisma.AirportPoiUncheckedCreateNestedManyWithoutAirportInput
+  pilotReviews?: Prisma.PilotReviewUncheckedCreateNestedManyWithoutAirportInput
+  accessReports?: Prisma.PilotAccessReportUncheckedCreateNestedManyWithoutAirportInput
+}
+
+export type AirportCreateOrConnectWithoutFbosInput = {
+  where: Prisma.AirportWhereUniqueInput
+  create: Prisma.XOR<Prisma.AirportCreateWithoutFbosInput, Prisma.AirportUncheckedCreateWithoutFbosInput>
+}
+
+export type AirportUpsertWithoutFbosInput = {
+  update: Prisma.XOR<Prisma.AirportUpdateWithoutFbosInput, Prisma.AirportUncheckedUpdateWithoutFbosInput>
+  create: Prisma.XOR<Prisma.AirportCreateWithoutFbosInput, Prisma.AirportUncheckedCreateWithoutFbosInput>
+  where?: Prisma.AirportWhereInput
+}
+
+export type AirportUpdateToOneWithWhereWithoutFbosInput = {
+  where?: Prisma.AirportWhereInput
+  data: Prisma.XOR<Prisma.AirportUpdateWithoutFbosInput, Prisma.AirportUncheckedUpdateWithoutFbosInput>
+}
+
+export type AirportUpdateWithoutFbosInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  faaCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icaoCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iataCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumAirportSourceFieldUpdateOperationsInput | $Enums.AirportSource
+  sourceDataset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceRecordUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceRefreshedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  facilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownershipType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  airportUse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  elevation?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  siteNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faaRegionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countyState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  managerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  managerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  magVariation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  magVariationYear?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trafficPatternAltitude?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sectionalChart?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distanceFromCity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  directionFromCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acreage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  artccBoundaryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artccResponsibleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notamFacility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notamDService?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  airportStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arffCertification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  npiasAgreements?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  airspaceAnalysis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customsEntry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customsLanding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jointUse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  militaryRights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fuelTypes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  airframeRepair?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  engineRepair?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bottledOxygen?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bulkOxygen?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lightingSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beaconSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  controlTower?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unicomFrequency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ctafFrequency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  segmentedCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beaconColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  landingFee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  singleEngineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  multiEngineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  jetEngineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  helicopterCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  gliderCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  militaryCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ultralightCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualCommercialOps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualCommuterOps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualAirTaxiOps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualGaLocalOps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualGaItinerantOps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualMilitaryOps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncPriority?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accessFacts?: Prisma.AirportAccessFactUpdateManyWithoutAirportNestedInput
+  poiLinks?: Prisma.AirportPoiUpdateManyWithoutAirportNestedInput
+  pilotReviews?: Prisma.PilotReviewUpdateManyWithoutAirportNestedInput
+  accessReports?: Prisma.PilotAccessReportUpdateManyWithoutAirportNestedInput
+}
+
+export type AirportUncheckedUpdateWithoutFbosInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  faaCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icaoCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iataCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumAirportSourceFieldUpdateOperationsInput | $Enums.AirportSource
+  sourceDataset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceRecordUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceRefreshedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  facilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownershipType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  airportUse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  elevation?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  siteNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faaRegionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countyState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  managerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  managerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  magVariation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  magVariationYear?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trafficPatternAltitude?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sectionalChart?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distanceFromCity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  directionFromCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acreage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  artccBoundaryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artccResponsibleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notamFacility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notamDService?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  airportStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arffCertification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  npiasAgreements?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  airspaceAnalysis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customsEntry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customsLanding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jointUse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  militaryRights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fuelTypes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  airframeRepair?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  engineRepair?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bottledOxygen?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bulkOxygen?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lightingSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beaconSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  controlTower?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unicomFrequency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ctafFrequency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  segmentedCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beaconColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  landingFee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  singleEngineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  multiEngineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  jetEngineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  helicopterCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  gliderCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  militaryCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ultralightCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualCommercialOps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualCommuterOps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualAirTaxiOps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualGaLocalOps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualGaItinerantOps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualMilitaryOps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualOpsDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contractFuel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageFacilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientStorageHangar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageTiedown?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  transientStorageBuoy?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  otherServices?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  windIndicator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  minOperationalNetwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  fboName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fboPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fboWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transientParkingLastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  nextPoiSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncPriority?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accessFacts?: Prisma.AirportAccessFactUncheckedUpdateManyWithoutAirportNestedInput
+  poiLinks?: Prisma.AirportPoiUncheckedUpdateManyWithoutAirportNestedInput
+  pilotReviews?: Prisma.PilotReviewUncheckedUpdateManyWithoutAirportNestedInput
+  accessReports?: Prisma.PilotAccessReportUncheckedUpdateManyWithoutAirportNestedInput
 }
 
 
@@ -2976,6 +4773,7 @@ export type AirportCountOutputType = {
   poiLinks: number
   pilotReviews: number
   accessReports: number
+  fbos: number
 }
 
 export type AirportCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2983,6 +4781,7 @@ export type AirportCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   poiLinks?: boolean | AirportCountOutputTypeCountPoiLinksArgs
   pilotReviews?: boolean | AirportCountOutputTypeCountPilotReviewsArgs
   accessReports?: boolean | AirportCountOutputTypeCountAccessReportsArgs
+  fbos?: boolean | AirportCountOutputTypeCountFbosArgs
 }
 
 /**
@@ -3021,6 +4820,13 @@ export type AirportCountOutputTypeCountPilotReviewsArgs<ExtArgs extends runtime.
  */
 export type AirportCountOutputTypeCountAccessReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PilotAccessReportWhereInput
+}
+
+/**
+ * AirportCountOutputType without action
+ */
+export type AirportCountOutputTypeCountFbosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AirportFboWhereInput
 }
 
 
@@ -3096,6 +4902,9 @@ export type AirportSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   annualOpsDate?: boolean
   contractFuel?: boolean
   storageFacilities?: boolean
+  transientStorageHangar?: boolean
+  transientStorageTiedown?: boolean
+  transientStorageBuoy?: boolean
   otherServices?: boolean
   windIndicator?: boolean
   minOperationalNetwork?: boolean
@@ -3106,9 +4915,12 @@ export type AirportSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   fboName?: boolean
   fboPhone?: boolean
   fboWebsite?: boolean
+  websiteUrl?: boolean
+  transientParkingNotes?: boolean
+  transientParkingSource?: boolean
+  transientParkingConfidence?: boolean
+  transientParkingLastSyncAt?: boolean
   notes?: boolean
-  rampLatitude?: boolean
-  rampLongitude?: boolean
   lastVerifiedAt?: boolean
   lastPoiSyncAt?: boolean
   nextPoiSyncAt?: boolean
@@ -3119,9 +4931,108 @@ export type AirportSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   poiLinks?: boolean | Prisma.Airport$poiLinksArgs<ExtArgs>
   pilotReviews?: boolean | Prisma.Airport$pilotReviewsArgs<ExtArgs>
   accessReports?: boolean | Prisma.Airport$accessReportsArgs<ExtArgs>
+  fbos?: boolean | Prisma.Airport$fbosArgs<ExtArgs>
   _count?: boolean | Prisma.AirportCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["airport"]>
 
+export type AirportSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  code?: boolean
+  faaCode?: boolean
+  icaoCode?: boolean
+  iataCode?: boolean
+  source?: boolean
+  sourceDataset?: boolean
+  sourceRecordUpdatedAt?: boolean
+  sourceRefreshedAt?: boolean
+  facilityType?: boolean
+  ownershipType?: boolean
+  airportUse?: boolean
+  elevation?: boolean
+  siteNumber?: boolean
+  faaRegionCode?: boolean
+  stateName?: boolean
+  countyName?: boolean
+  countyState?: boolean
+  ownerName?: boolean
+  ownerPhone?: boolean
+  managerName?: boolean
+  managerPhone?: boolean
+  magVariation?: boolean
+  magVariationYear?: boolean
+  trafficPatternAltitude?: boolean
+  sectionalChart?: boolean
+  distanceFromCity?: boolean
+  directionFromCity?: boolean
+  acreage?: boolean
+  artccBoundaryId?: boolean
+  artccResponsibleId?: boolean
+  notamFacility?: boolean
+  notamDService?: boolean
+  activationDate?: boolean
+  airportStatus?: boolean
+  arffCertification?: boolean
+  npiasAgreements?: boolean
+  airspaceAnalysis?: boolean
+  customsEntry?: boolean
+  customsLanding?: boolean
+  jointUse?: boolean
+  militaryRights?: boolean
+  fuelTypes?: boolean
+  airframeRepair?: boolean
+  engineRepair?: boolean
+  bottledOxygen?: boolean
+  bulkOxygen?: boolean
+  lightingSchedule?: boolean
+  beaconSchedule?: boolean
+  controlTower?: boolean
+  unicomFrequency?: boolean
+  ctafFrequency?: boolean
+  segmentedCircle?: boolean
+  beaconColor?: boolean
+  landingFee?: boolean
+  singleEngineCount?: boolean
+  multiEngineCount?: boolean
+  jetEngineCount?: boolean
+  helicopterCount?: boolean
+  gliderCount?: boolean
+  militaryCount?: boolean
+  ultralightCount?: boolean
+  annualCommercialOps?: boolean
+  annualCommuterOps?: boolean
+  annualAirTaxiOps?: boolean
+  annualGaLocalOps?: boolean
+  annualGaItinerantOps?: boolean
+  annualMilitaryOps?: boolean
+  annualOpsDate?: boolean
+  contractFuel?: boolean
+  storageFacilities?: boolean
+  transientStorageHangar?: boolean
+  transientStorageTiedown?: boolean
+  transientStorageBuoy?: boolean
+  otherServices?: boolean
+  windIndicator?: boolean
+  minOperationalNetwork?: boolean
+  name?: boolean
+  city?: boolean
+  state?: boolean
+  country?: boolean
+  fboName?: boolean
+  fboPhone?: boolean
+  fboWebsite?: boolean
+  websiteUrl?: boolean
+  transientParkingNotes?: boolean
+  transientParkingSource?: boolean
+  transientParkingConfidence?: boolean
+  transientParkingLastSyncAt?: boolean
+  notes?: boolean
+  lastVerifiedAt?: boolean
+  lastPoiSyncAt?: boolean
+  nextPoiSyncAt?: boolean
+  syncPriority?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["airport"]>
 
 export type AirportSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3195,6 +5106,9 @@ export type AirportSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   annualOpsDate?: boolean
   contractFuel?: boolean
   storageFacilities?: boolean
+  transientStorageHangar?: boolean
+  transientStorageTiedown?: boolean
+  transientStorageBuoy?: boolean
   otherServices?: boolean
   windIndicator?: boolean
   minOperationalNetwork?: boolean
@@ -3205,9 +5119,12 @@ export type AirportSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   fboName?: boolean
   fboPhone?: boolean
   fboWebsite?: boolean
+  websiteUrl?: boolean
+  transientParkingNotes?: boolean
+  transientParkingSource?: boolean
+  transientParkingConfidence?: boolean
+  transientParkingLastSyncAt?: boolean
   notes?: boolean
-  rampLatitude?: boolean
-  rampLongitude?: boolean
   lastVerifiedAt?: boolean
   lastPoiSyncAt?: boolean
   nextPoiSyncAt?: boolean
@@ -3288,6 +5205,9 @@ export type AirportSelectScalar = {
   annualOpsDate?: boolean
   contractFuel?: boolean
   storageFacilities?: boolean
+  transientStorageHangar?: boolean
+  transientStorageTiedown?: boolean
+  transientStorageBuoy?: boolean
   otherServices?: boolean
   windIndicator?: boolean
   minOperationalNetwork?: boolean
@@ -3298,9 +5218,12 @@ export type AirportSelectScalar = {
   fboName?: boolean
   fboPhone?: boolean
   fboWebsite?: boolean
+  websiteUrl?: boolean
+  transientParkingNotes?: boolean
+  transientParkingSource?: boolean
+  transientParkingConfidence?: boolean
+  transientParkingLastSyncAt?: boolean
   notes?: boolean
-  rampLatitude?: boolean
-  rampLongitude?: boolean
   lastVerifiedAt?: boolean
   lastPoiSyncAt?: boolean
   nextPoiSyncAt?: boolean
@@ -3309,14 +5232,16 @@ export type AirportSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AirportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "faaCode" | "icaoCode" | "iataCode" | "source" | "sourceDataset" | "sourceRecordUpdatedAt" | "sourceRefreshedAt" | "facilityType" | "ownershipType" | "airportUse" | "elevation" | "siteNumber" | "faaRegionCode" | "stateName" | "countyName" | "countyState" | "ownerName" | "ownerPhone" | "managerName" | "managerPhone" | "magVariation" | "magVariationYear" | "trafficPatternAltitude" | "sectionalChart" | "distanceFromCity" | "directionFromCity" | "acreage" | "artccBoundaryId" | "artccResponsibleId" | "notamFacility" | "notamDService" | "activationDate" | "airportStatus" | "arffCertification" | "npiasAgreements" | "airspaceAnalysis" | "customsEntry" | "customsLanding" | "jointUse" | "militaryRights" | "fuelTypes" | "airframeRepair" | "engineRepair" | "bottledOxygen" | "bulkOxygen" | "lightingSchedule" | "beaconSchedule" | "controlTower" | "unicomFrequency" | "ctafFrequency" | "segmentedCircle" | "beaconColor" | "landingFee" | "singleEngineCount" | "multiEngineCount" | "jetEngineCount" | "helicopterCount" | "gliderCount" | "militaryCount" | "ultralightCount" | "annualCommercialOps" | "annualCommuterOps" | "annualAirTaxiOps" | "annualGaLocalOps" | "annualGaItinerantOps" | "annualMilitaryOps" | "annualOpsDate" | "contractFuel" | "storageFacilities" | "otherServices" | "windIndicator" | "minOperationalNetwork" | "name" | "city" | "state" | "country" | "fboName" | "fboPhone" | "fboWebsite" | "notes" | "rampLatitude" | "rampLongitude" | "lastVerifiedAt" | "lastPoiSyncAt" | "nextPoiSyncAt" | "syncPriority" | "createdAt" | "updatedAt", ExtArgs["result"]["airport"]>
+export type AirportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "faaCode" | "icaoCode" | "iataCode" | "source" | "sourceDataset" | "sourceRecordUpdatedAt" | "sourceRefreshedAt" | "facilityType" | "ownershipType" | "airportUse" | "elevation" | "siteNumber" | "faaRegionCode" | "stateName" | "countyName" | "countyState" | "ownerName" | "ownerPhone" | "managerName" | "managerPhone" | "magVariation" | "magVariationYear" | "trafficPatternAltitude" | "sectionalChart" | "distanceFromCity" | "directionFromCity" | "acreage" | "artccBoundaryId" | "artccResponsibleId" | "notamFacility" | "notamDService" | "activationDate" | "airportStatus" | "arffCertification" | "npiasAgreements" | "airspaceAnalysis" | "customsEntry" | "customsLanding" | "jointUse" | "militaryRights" | "fuelTypes" | "airframeRepair" | "engineRepair" | "bottledOxygen" | "bulkOxygen" | "lightingSchedule" | "beaconSchedule" | "controlTower" | "unicomFrequency" | "ctafFrequency" | "segmentedCircle" | "beaconColor" | "landingFee" | "singleEngineCount" | "multiEngineCount" | "jetEngineCount" | "helicopterCount" | "gliderCount" | "militaryCount" | "ultralightCount" | "annualCommercialOps" | "annualCommuterOps" | "annualAirTaxiOps" | "annualGaLocalOps" | "annualGaItinerantOps" | "annualMilitaryOps" | "annualOpsDate" | "contractFuel" | "storageFacilities" | "transientStorageHangar" | "transientStorageTiedown" | "transientStorageBuoy" | "otherServices" | "windIndicator" | "minOperationalNetwork" | "name" | "city" | "state" | "country" | "fboName" | "fboPhone" | "fboWebsite" | "websiteUrl" | "transientParkingNotes" | "transientParkingSource" | "transientParkingConfidence" | "transientParkingLastSyncAt" | "notes" | "lastVerifiedAt" | "lastPoiSyncAt" | "nextPoiSyncAt" | "syncPriority" | "createdAt" | "updatedAt", ExtArgs["result"]["airport"]>
 export type AirportInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accessFacts?: boolean | Prisma.Airport$accessFactsArgs<ExtArgs>
   poiLinks?: boolean | Prisma.Airport$poiLinksArgs<ExtArgs>
   pilotReviews?: boolean | Prisma.Airport$pilotReviewsArgs<ExtArgs>
   accessReports?: boolean | Prisma.Airport$accessReportsArgs<ExtArgs>
+  fbos?: boolean | Prisma.Airport$fbosArgs<ExtArgs>
   _count?: boolean | Prisma.AirportCountOutputTypeDefaultArgs<ExtArgs>
 }
+export type AirportIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 export type AirportIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $AirportPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3326,6 +5251,7 @@ export type $AirportPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     poiLinks: Prisma.$AirportPoiPayload<ExtArgs>[]
     pilotReviews: Prisma.$PilotReviewPayload<ExtArgs>[]
     accessReports: Prisma.$PilotAccessReportPayload<ExtArgs>[]
+    fbos: Prisma.$AirportFboPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -3399,6 +5325,9 @@ export type $AirportPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     annualOpsDate: string | null
     contractFuel: string | null
     storageFacilities: string | null
+    transientStorageHangar: boolean | null
+    transientStorageTiedown: boolean | null
+    transientStorageBuoy: boolean | null
     otherServices: string | null
     windIndicator: string | null
     minOperationalNetwork: string | null
@@ -3409,9 +5338,12 @@ export type $AirportPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     fboName: string | null
     fboPhone: string | null
     fboWebsite: string | null
+    websiteUrl: string | null
+    transientParkingNotes: string | null
+    transientParkingSource: string | null
+    transientParkingConfidence: string | null
+    transientParkingLastSyncAt: Date | null
     notes: string | null
-    rampLatitude: number | null
-    rampLongitude: number | null
     lastVerifiedAt: Date | null
     lastPoiSyncAt: Date | null
     nextPoiSyncAt: Date | null
@@ -3508,6 +5440,58 @@ export interface AirportDelegate<ExtArgs extends runtime.Types.Extensions.Intern
   findMany<T extends AirportFindManyArgs>(args?: Prisma.SelectSubset<T, AirportFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AirportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
   /**
+   * Create a Airport.
+   * @param {AirportCreateArgs} args - Arguments to create a Airport.
+   * @example
+   * // Create one Airport
+   * const Airport = await prisma.airport.create({
+   *   data: {
+   *     // ... data to create a Airport
+   *   }
+   * })
+   * 
+   */
+  create<T extends AirportCreateArgs>(args: Prisma.SelectSubset<T, AirportCreateArgs<ExtArgs>>): Prisma.Prisma__AirportClient<runtime.Types.Result.GetResult<Prisma.$AirportPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Create many Airports.
+   * @param {AirportCreateManyArgs} args - Arguments to create many Airports.
+   * @example
+   * // Create many Airports
+   * const airport = await prisma.airport.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany<T extends AirportCreateManyArgs>(args?: Prisma.SelectSubset<T, AirportCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Create many Airports and returns the data saved in the database.
+   * @param {AirportCreateManyAndReturnArgs} args - Arguments to create many Airports.
+   * @example
+   * // Create many Airports
+   * const airport = await prisma.airport.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Airports and only return the `id`
+   * const airportWithIdOnly = await prisma.airport.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends AirportCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, AirportCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AirportPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Airport.
    * @param {AirportDeleteArgs} args - Arguments to delete one Airport.
    * @example
@@ -3600,6 +5584,25 @@ export interface AirportDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * 
    */
   updateManyAndReturn<T extends AirportUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, AirportUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AirportPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+  /**
+   * Create or update one Airport.
+   * @param {AirportUpsertArgs} args - Arguments to update or create a Airport.
+   * @example
+   * // Update or create a Airport
+   * const airport = await prisma.airport.upsert({
+   *   create: {
+   *     // ... data to create a Airport
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Airport we want to update
+   *   }
+   * })
+   */
+  upsert<T extends AirportUpsertArgs>(args: Prisma.SelectSubset<T, AirportUpsertArgs<ExtArgs>>): Prisma.Prisma__AirportClient<runtime.Types.Result.GetResult<Prisma.$AirportPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
   /**
@@ -3745,6 +5748,7 @@ export interface Prisma__AirportClient<T, Null = never, ExtArgs extends runtime.
   poiLinks<T extends Prisma.Airport$poiLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Airport$poiLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AirportPoiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pilotReviews<T extends Prisma.Airport$pilotReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Airport$pilotReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PilotReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accessReports<T extends Prisma.Airport$accessReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Airport$accessReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PilotAccessReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  fbos<T extends Prisma.Airport$fbosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Airport$fbosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AirportFboPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3845,6 +5849,9 @@ export interface AirportFieldRefs {
   readonly annualOpsDate: Prisma.FieldRef<"Airport", 'String'>
   readonly contractFuel: Prisma.FieldRef<"Airport", 'String'>
   readonly storageFacilities: Prisma.FieldRef<"Airport", 'String'>
+  readonly transientStorageHangar: Prisma.FieldRef<"Airport", 'Boolean'>
+  readonly transientStorageTiedown: Prisma.FieldRef<"Airport", 'Boolean'>
+  readonly transientStorageBuoy: Prisma.FieldRef<"Airport", 'Boolean'>
   readonly otherServices: Prisma.FieldRef<"Airport", 'String'>
   readonly windIndicator: Prisma.FieldRef<"Airport", 'String'>
   readonly minOperationalNetwork: Prisma.FieldRef<"Airport", 'String'>
@@ -3855,9 +5862,12 @@ export interface AirportFieldRefs {
   readonly fboName: Prisma.FieldRef<"Airport", 'String'>
   readonly fboPhone: Prisma.FieldRef<"Airport", 'String'>
   readonly fboWebsite: Prisma.FieldRef<"Airport", 'String'>
+  readonly websiteUrl: Prisma.FieldRef<"Airport", 'String'>
+  readonly transientParkingNotes: Prisma.FieldRef<"Airport", 'String'>
+  readonly transientParkingSource: Prisma.FieldRef<"Airport", 'String'>
+  readonly transientParkingConfidence: Prisma.FieldRef<"Airport", 'String'>
+  readonly transientParkingLastSyncAt: Prisma.FieldRef<"Airport", 'DateTime'>
   readonly notes: Prisma.FieldRef<"Airport", 'String'>
-  readonly rampLatitude: Prisma.FieldRef<"Airport", 'Float'>
-  readonly rampLongitude: Prisma.FieldRef<"Airport", 'Float'>
   readonly lastVerifiedAt: Prisma.FieldRef<"Airport", 'DateTime'>
   readonly lastPoiSyncAt: Prisma.FieldRef<"Airport", 'DateTime'>
   readonly nextPoiSyncAt: Prisma.FieldRef<"Airport", 'DateTime'>
@@ -4069,6 +6079,58 @@ export type AirportFindManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Airport create
+ */
+export type AirportCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Airport
+   */
+  select?: Prisma.AirportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Airport
+   */
+  omit?: Prisma.AirportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AirportInclude<ExtArgs> | null
+  /**
+   * The data needed to create a Airport.
+   */
+  data: Prisma.XOR<Prisma.AirportCreateInput, Prisma.AirportUncheckedCreateInput>
+}
+
+/**
+ * Airport createMany
+ */
+export type AirportCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to create many Airports.
+   */
+  data: Prisma.AirportCreateManyInput | Prisma.AirportCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Airport createManyAndReturn
+ */
+export type AirportCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Airport
+   */
+  select?: Prisma.AirportSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Airport
+   */
+  omit?: Prisma.AirportOmit<ExtArgs> | null
+  /**
+   * The data used to create many Airports.
+   */
+  data: Prisma.AirportCreateManyInput | Prisma.AirportCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * Airport update
  */
 export type AirportUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4136,6 +6198,36 @@ export type AirportUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many Airports to update.
    */
   limit?: number
+}
+
+/**
+ * Airport upsert
+ */
+export type AirportUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Airport
+   */
+  select?: Prisma.AirportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Airport
+   */
+  omit?: Prisma.AirportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AirportInclude<ExtArgs> | null
+  /**
+   * The filter to search for the Airport to update in case it exists.
+   */
+  where: Prisma.AirportWhereUniqueInput
+  /**
+   * In case the Airport found by the `where` argument doesn't exist, create a new Airport with this data.
+   */
+  create: Prisma.XOR<Prisma.AirportCreateInput, Prisma.AirportUncheckedCreateInput>
+  /**
+   * In case the Airport was found with the provided `where` argument, update it with this data.
+   */
+  update: Prisma.XOR<Prisma.AirportUpdateInput, Prisma.AirportUncheckedUpdateInput>
 }
 
 /**
@@ -4268,6 +6360,30 @@ export type Airport$accessReportsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.PilotAccessReportScalarFieldEnum | Prisma.PilotAccessReportScalarFieldEnum[]
+}
+
+/**
+ * Airport.fbos
+ */
+export type Airport$fbosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AirportFbo
+   */
+  select?: Prisma.AirportFboSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AirportFbo
+   */
+  omit?: Prisma.AirportFboOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AirportFboInclude<ExtArgs> | null
+  where?: Prisma.AirportFboWhereInput
+  orderBy?: Prisma.AirportFboOrderByWithRelationInput | Prisma.AirportFboOrderByWithRelationInput[]
+  cursor?: Prisma.AirportFboWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AirportFboScalarFieldEnum | Prisma.AirportFboScalarFieldEnum[]
 }
 
 /**
