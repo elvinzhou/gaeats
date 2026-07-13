@@ -43,6 +43,21 @@ node --experimental-transform-types --import /path/to/mock-fetch.mjs \
 `--experimental-transform-types` is required (the generated Prisma client is
 TypeScript). Prisma talks to the real local Postgres; only HTTP is stubbed.
 
+## Gemini batch mock
+
+The `@google/genai` SDK also uses global `fetch`, so the same preload can
+fake the batch pipelines (`sync-poi-recommendations-*.js`,
+`sync-transient-info-*.js`). REST shapes the SDK expects (mldev backend):
+
+- create: POST `.../v1beta/models/{model}:batchGenerateContent`; requests are
+  at `body.batch.inputConfig.requests.requests`; respond
+  `{ name: "batches/<id>", metadata: { state: "BATCH_STATE_PENDING" } }`.
+- get: GET `.../v1beta/batches/<id>`; respond with `name` plus
+  `metadata.state` (`BATCH_STATE_SUCCEEDED` etc. — the SDK converts to
+  `JOB_STATE_*`) and results under
+  `metadata.output.inlinedResponses.inlinedResponses[]`, each
+  `{ metadata: { key }, response: { candidates: [{ content: { parts: [{ text }] } }] } }`.
+
 ## Gotchas
 
 - `pnpm install --frozen-lockfile --ignore-scripts` avoids the postinstall

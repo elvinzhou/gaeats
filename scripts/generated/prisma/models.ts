@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Airport.ts'
+export type * from './models/TransientSyncJob.ts'
 export type * from './models/Poi.ts'
 export type * from './models/AirportPoi.ts'
 export type * from './models/AirportAccessFact.ts'
@@ -17,4 +18,5 @@ export type * from './models/PilotReview.ts'
 export type * from './models/PilotAccessReport.ts'
 export type * from './models/AirportFuelCache.ts'
 export type * from './models/ListingClaim.ts'
+export type * from './models/AirportFbo.ts'
 export type * from './commonInputTypes.ts'

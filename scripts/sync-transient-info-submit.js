@@ -38,7 +38,7 @@ const prisma = createScriptPrisma();
 try {
   if (!force) {
     const pending = await prisma.transientSyncJob.findFirst({
-      where: { status: "PENDING" },
+      where: { status: "PENDING", kind: "TRANSIENT" },
       orderBy: { createdAt: "desc" },
     });
     if (pending) {
@@ -92,6 +92,7 @@ try {
   const job = await prisma.transientSyncJob.create({
     data: {
       geminiJobName: batchName,
+      kind: "TRANSIENT",
       status: "PENDING",
       airportsJson,
     },

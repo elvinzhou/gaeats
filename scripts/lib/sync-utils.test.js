@@ -5,8 +5,11 @@ import {
   chooseTravelModes,
   derivePoiCategory,
   derivePoiSubcategory,
+  filterDueAirports,
   needsTravelMetricsRefresh,
+  normalizePoiName,
   normalizePoiType,
+  poiNamesMatch,
   sortAirportsForSync,
 } from "./sync-utils.js";
 
@@ -76,6 +79,43 @@ describe("sync-utils", () => {
     expect(
       needsTravelMetricsRefresh(new Date("2024-03-01T00:00:00.000Z"), { now })
     ).toBe(true);
+  });
+
+  it("keeps only due airports, capped by limit", () => {
+    const now = new Date("2026-03-11T00:00:00.000Z");
+    const due = filterDueAirports(
+      [
+        { code: "NEVER", nextPoiSyncAt: null, syncPriority: 100 },
+        { code: "DUE", nextPoiSyncAt: "2026-03-10T00:00:00.000Z", syncPriority: 100 },
+        { code: "FUTURE", nextPoiSyncAt: "2026-06-01T00:00:00.000Z", syncPriority: 100 },
+      ],
+      { now, limit: 5 }
+    );
+
+    expect(due.map((a) => a.code).sort()).toEqual(["DUE", "NEVER"]);
+
+    const capped = filterDueAirports(
+      [
+        { code: "A", nextPoiSyncAt: null },
+        { code: "B", nextPoiSyncAt: null },
+      ],
+      { now, limit: 1 }
+    );
+    expect(capped).toHaveLength(1);
+  });
+
+  it("normalizes POI names for matching", () => {
+    expect(normalizePoiName("The Café & Grill!")).toBe("cafe and grill");
+    expect(normalizePoiName("Sally's Diner")).toBe("sallys diner");
+  });
+
+  it("matches POI names across sources", () => {
+    expect(poiNamesMatch("Sally's Cafe", "Sallys Cafe and Bakery")).toBe(true);
+    expect(poiNamesMatch("Hangar Café", "The Hangar Cafe")).toBe(true);
+    expect(poiNamesMatch("Air Museum", "Pacific Coast Air Museum")).toBe(true);
+    // Short generic tokens must not match everything
+    expect(poiNamesMatch("Bar", "Barnstormer BBQ")).toBe(false);
+    expect(poiNamesMatch("", "Anything")).toBe(false);
   });
 
   it("sorts airports by due time then priority", () => {

@@ -160,6 +160,8 @@ export interface PoiWithTravelTimes extends PoiWithDistance {
   preferredMode: string | null;
   needsRideshare: boolean | null;
   needsCrewCar: boolean | null;
+  pilotRecommended: boolean | null;
+  recommendationNote: string | null;
 }
 
 export interface AccessiblePoi {
@@ -340,6 +342,8 @@ export async function findPoisNearAirportQuery(
       ap."preferredMode",
       ap."needsRideshare",
       ap."needsCrewCar",
+      ap."pilotRecommended",
+      ap."recommendationNote",
       p."createdAt",
       p."updatedAt"
     FROM "pois" p
@@ -352,6 +356,7 @@ export async function findPoisNearAirportQuery(
         ST_MakePoint(${airportLocation.longitude}, ${airportLocation.latitude})
       ) <= ${radiusMeters}
     ORDER BY
+      COALESCE(ap."pilotRecommended", false) DESC,
       COALESCE(p."externalRating", 0) * LOG(COALESCE(p."externalReviewCount"::float, 0) + 1) DESC,
       COALESCE(p."externalRating", 0) DESC,
       distance ASC

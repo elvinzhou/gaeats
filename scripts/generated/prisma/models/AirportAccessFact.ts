@@ -546,6 +546,20 @@ export type AirportAccessFactSumOrderByAggregateInput = {
   airportId?: Prisma.SortOrder
 }
 
+export type AirportAccessFactCreateNestedManyWithoutAirportInput = {
+  create?: Prisma.XOR<Prisma.AirportAccessFactCreateWithoutAirportInput, Prisma.AirportAccessFactUncheckedCreateWithoutAirportInput> | Prisma.AirportAccessFactCreateWithoutAirportInput[] | Prisma.AirportAccessFactUncheckedCreateWithoutAirportInput[]
+  connectOrCreate?: Prisma.AirportAccessFactCreateOrConnectWithoutAirportInput | Prisma.AirportAccessFactCreateOrConnectWithoutAirportInput[]
+  createMany?: Prisma.AirportAccessFactCreateManyAirportInputEnvelope
+  connect?: Prisma.AirportAccessFactWhereUniqueInput | Prisma.AirportAccessFactWhereUniqueInput[]
+}
+
+export type AirportAccessFactUncheckedCreateNestedManyWithoutAirportInput = {
+  create?: Prisma.XOR<Prisma.AirportAccessFactCreateWithoutAirportInput, Prisma.AirportAccessFactUncheckedCreateWithoutAirportInput> | Prisma.AirportAccessFactCreateWithoutAirportInput[] | Prisma.AirportAccessFactUncheckedCreateWithoutAirportInput[]
+  connectOrCreate?: Prisma.AirportAccessFactCreateOrConnectWithoutAirportInput | Prisma.AirportAccessFactCreateOrConnectWithoutAirportInput[]
+  createMany?: Prisma.AirportAccessFactCreateManyAirportInputEnvelope
+  connect?: Prisma.AirportAccessFactWhereUniqueInput | Prisma.AirportAccessFactWhereUniqueInput[]
+}
+
 export type AirportAccessFactUpdateManyWithoutAirportNestedInput = {
   create?: Prisma.XOR<Prisma.AirportAccessFactCreateWithoutAirportInput, Prisma.AirportAccessFactUncheckedCreateWithoutAirportInput> | Prisma.AirportAccessFactCreateWithoutAirportInput[] | Prisma.AirportAccessFactUncheckedCreateWithoutAirportInput[]
   connectOrCreate?: Prisma.AirportAccessFactCreateOrConnectWithoutAirportInput | Prisma.AirportAccessFactCreateOrConnectWithoutAirportInput[]
@@ -628,15 +642,15 @@ export type AirportAccessFactCreateOrConnectWithoutAirportInput = {
   create: Prisma.XOR<Prisma.AirportAccessFactCreateWithoutAirportInput, Prisma.AirportAccessFactUncheckedCreateWithoutAirportInput>
 }
 
+export type AirportAccessFactCreateManyAirportInputEnvelope = {
+  data: Prisma.AirportAccessFactCreateManyAirportInput | Prisma.AirportAccessFactCreateManyAirportInput[]
+  skipDuplicates?: boolean
+}
+
 export type AirportAccessFactUpsertWithWhereUniqueWithoutAirportInput = {
   where: Prisma.AirportAccessFactWhereUniqueInput
   update: Prisma.XOR<Prisma.AirportAccessFactUpdateWithoutAirportInput, Prisma.AirportAccessFactUncheckedUpdateWithoutAirportInput>
   create: Prisma.XOR<Prisma.AirportAccessFactCreateWithoutAirportInput, Prisma.AirportAccessFactUncheckedCreateWithoutAirportInput>
-}
-
-export type AirportAccessFactCreateManyAirportInputEnvelope = {
-  data: Prisma.AirportAccessFactCreateManyAirportInput | Prisma.AirportAccessFactCreateManyAirportInput[]
-  skipDuplicates?: boolean
 }
 
 export type AirportAccessFactUpdateWithWhereUniqueWithoutAirportInput = {
@@ -668,6 +682,21 @@ export type AirportAccessFactScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"AirportAccessFact"> | Date | string
 }
 
+export type AirportAccessFactCreateManyAirportInput = {
+  id?: number
+  mode: $Enums.AccessMode
+  status?: $Enums.AvailabilityStatus
+  confidence?: $Enums.ConfidenceLevel
+  sourceType: $Enums.AccessSourceType
+  sourceDetail?: string | null
+  sourceUrl?: string | null
+  note?: string | null
+  lastVerifiedAt?: Date | string | null
+  verificationMethod?: $Enums.VerificationMethod | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
 export type AirportAccessFactUpdateWithoutAirportInput = {
   mode?: Prisma.EnumAccessModeFieldUpdateOperationsInput | $Enums.AccessMode
   status?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
@@ -695,21 +724,6 @@ export type AirportAccessFactUncheckedUpdateWithoutAirportInput = {
   verificationMethod?: Prisma.NullableEnumVerificationMethodFieldUpdateOperationsInput | $Enums.VerificationMethod | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type AirportAccessFactCreateManyAirportInput = {
-  id?: number
-  mode: $Enums.AccessMode
-  status?: $Enums.AvailabilityStatus
-  confidence?: $Enums.ConfidenceLevel
-  sourceType: $Enums.AccessSourceType
-  sourceDetail?: string | null
-  sourceUrl?: string | null
-  note?: string | null
-  lastVerifiedAt?: Date | string | null
-  verificationMethod?: $Enums.VerificationMethod | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type AirportAccessFactUncheckedUpdateManyWithoutAirportInput = {

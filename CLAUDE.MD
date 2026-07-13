@@ -59,6 +59,31 @@ Update CLAUDE.MD as needed.
   returns an `fboName` field to strengthen FBO matching. Guarded by
   `ramp-coordinates.test.js`.
 
+##POI Recommendations Sync (Gemini Batch, Places fallback)
+- Primary POI pipeline since the Places-first cron was retired:
+  `sync-poi-recommendations-submit.js` (daily cron, default 25 airports with
+  transient parking per batch) queues one grounded Gemini request per airport
+  asking what restaurants/attractions pilots recommend; the shared Gemini
+  webhook dispatches `poi-recommendations-collect.yml` on completion.
+- Collect resolves each recommendation cheapest-first: (1) name-match against
+  POIs already within 10 km (`listPoisNearPoint` + `poiNamesMatch`, zero API
+  cost), (2) one Places Text Search for unmatched names — results >25 km from
+  the field are rejected as wrong matches, (3) full Places Nearby Search
+  fallback only when Gemini finds nothing for an airport. Matches set
+  `airport_pois.pilotRecommended`/`recommendationNote` (surfaced as the
+  "Pilot pick" badge in AirportPanel, boosted in `findPoisNearAirportQuery`).
+- Both Gemini pipelines share `transient_sync_jobs`, split by `kind`
+  (TRANSIENT vs POI); every submit/collect query MUST filter on kind or it
+  will consume the other pipeline's jobs. The webhook can't tell pipelines
+  apart (thin payload), so it dispatches every collect workflow and each
+  no-ops when it has no pending jobs of its kind.
+- Cost controls live in `scripts/lib/poi-places-sync.js` + `sync-utils.js`:
+  travel metrics are skipped while `lastCalculatedAt` is under a year old,
+  Distance Matrix modes are gated by straight-line distance (no transit,
+  walking ≤2.5 km, biking ≤4 km), and re-syncs schedule a flat 90 days out
+  (365 on zero results). `sync-google-pois.js` remains as the manual
+  Places-first tool (`poi-sync.yml`, workflow_dispatch only).
+
 ##Google Maps Integration
 - Uses @vis.gl/react-google-maps (v1.7.1) for React integration
 - Supports satellite view, hybrid view, and street view

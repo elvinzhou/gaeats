@@ -4,6 +4,7 @@ export async function listAirportsForPoiSync(prisma, airportCode) {
       SELECT
         id,
         code,
+        name,
         city,
         state,
         "nextPoiSyncAt",
@@ -29,6 +30,7 @@ export async function listAirportsForPoiSync(prisma, airportCode) {
     SELECT
       id,
       code,
+      name,
       city,
       state,
       "nextPoiSyncAt",
@@ -46,6 +48,25 @@ export async function listAirportsForPoiSync(prisma, airportCode) {
     WHERE "facilityType" = 'AIRPORT'
       AND ("transientStorageHangar" = true OR "transientStorageTiedown" = true)
     ORDER BY "regionPriority" ASC, "syncPriority" ASC
+  `;
+}
+
+/**
+ * Active POIs within radiusMeters of a point, for matching externally sourced
+ * recommendations (e.g. Gemini results) against places already in the DB.
+ */
+export async function listPoisNearPoint(prisma, { latitude, longitude, radiusMeters }) {
+  const point = `POINT(${longitude} ${latitude})`;
+  return prisma.$queryRaw`
+    SELECT
+      id,
+      name,
+      type,
+      ST_Y(location::geometry) AS latitude,
+      ST_X(location::geometry) AS longitude
+    FROM "pois"
+    WHERE active = true
+      AND ST_DWithin(location, ST_GeomFromText(${point}, 4326)::geography, ${radiusMeters})
   `;
 }
 

@@ -507,6 +507,20 @@ export type PilotAccessReportSumOrderByAggregateInput = {
   poiId?: Prisma.SortOrder
 }
 
+export type PilotAccessReportCreateNestedManyWithoutAirportInput = {
+  create?: Prisma.XOR<Prisma.PilotAccessReportCreateWithoutAirportInput, Prisma.PilotAccessReportUncheckedCreateWithoutAirportInput> | Prisma.PilotAccessReportCreateWithoutAirportInput[] | Prisma.PilotAccessReportUncheckedCreateWithoutAirportInput[]
+  connectOrCreate?: Prisma.PilotAccessReportCreateOrConnectWithoutAirportInput | Prisma.PilotAccessReportCreateOrConnectWithoutAirportInput[]
+  createMany?: Prisma.PilotAccessReportCreateManyAirportInputEnvelope
+  connect?: Prisma.PilotAccessReportWhereUniqueInput | Prisma.PilotAccessReportWhereUniqueInput[]
+}
+
+export type PilotAccessReportUncheckedCreateNestedManyWithoutAirportInput = {
+  create?: Prisma.XOR<Prisma.PilotAccessReportCreateWithoutAirportInput, Prisma.PilotAccessReportUncheckedCreateWithoutAirportInput> | Prisma.PilotAccessReportCreateWithoutAirportInput[] | Prisma.PilotAccessReportUncheckedCreateWithoutAirportInput[]
+  connectOrCreate?: Prisma.PilotAccessReportCreateOrConnectWithoutAirportInput | Prisma.PilotAccessReportCreateOrConnectWithoutAirportInput[]
+  createMany?: Prisma.PilotAccessReportCreateManyAirportInputEnvelope
+  connect?: Prisma.PilotAccessReportWhereUniqueInput | Prisma.PilotAccessReportWhereUniqueInput[]
+}
+
 export type PilotAccessReportUpdateManyWithoutAirportNestedInput = {
   create?: Prisma.XOR<Prisma.PilotAccessReportCreateWithoutAirportInput, Prisma.PilotAccessReportUncheckedCreateWithoutAirportInput> | Prisma.PilotAccessReportCreateWithoutAirportInput[] | Prisma.PilotAccessReportUncheckedCreateWithoutAirportInput[]
   connectOrCreate?: Prisma.PilotAccessReportCreateOrConnectWithoutAirportInput | Prisma.PilotAccessReportCreateOrConnectWithoutAirportInput[]
@@ -593,15 +607,15 @@ export type PilotAccessReportCreateOrConnectWithoutAirportInput = {
   create: Prisma.XOR<Prisma.PilotAccessReportCreateWithoutAirportInput, Prisma.PilotAccessReportUncheckedCreateWithoutAirportInput>
 }
 
+export type PilotAccessReportCreateManyAirportInputEnvelope = {
+  data: Prisma.PilotAccessReportCreateManyAirportInput | Prisma.PilotAccessReportCreateManyAirportInput[]
+  skipDuplicates?: boolean
+}
+
 export type PilotAccessReportUpsertWithWhereUniqueWithoutAirportInput = {
   where: Prisma.PilotAccessReportWhereUniqueInput
   update: Prisma.XOR<Prisma.PilotAccessReportUpdateWithoutAirportInput, Prisma.PilotAccessReportUncheckedUpdateWithoutAirportInput>
   create: Prisma.XOR<Prisma.PilotAccessReportCreateWithoutAirportInput, Prisma.PilotAccessReportUncheckedCreateWithoutAirportInput>
-}
-
-export type PilotAccessReportCreateManyAirportInputEnvelope = {
-  data: Prisma.PilotAccessReportCreateManyAirportInput | Prisma.PilotAccessReportCreateManyAirportInput[]
-  skipDuplicates?: boolean
 }
 
 export type PilotAccessReportUpdateWithWhereUniqueWithoutAirportInput = {
@@ -682,6 +696,19 @@ export type PilotAccessReportUpdateManyWithWhereWithoutPoiInput = {
   data: Prisma.XOR<Prisma.PilotAccessReportUpdateManyMutationInput, Prisma.PilotAccessReportUncheckedUpdateManyWithoutPoiInput>
 }
 
+export type PilotAccessReportCreateManyAirportInput = {
+  id?: number
+  poiId?: number | null
+  mode: $Enums.AccessMode
+  status: $Enums.AvailabilityStatus
+  confidence?: $Enums.ConfidenceLevel | null
+  note?: string | null
+  happenedAt?: Date | string | null
+  moderationStatus?: $Enums.ModerationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
 export type PilotAccessReportUpdateWithoutAirportInput = {
   mode?: Prisma.EnumAccessModeFieldUpdateOperationsInput | $Enums.AccessMode
   status?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
@@ -705,19 +732,6 @@ export type PilotAccessReportUncheckedUpdateWithoutAirportInput = {
   moderationStatus?: Prisma.EnumModerationStatusFieldUpdateOperationsInput | $Enums.ModerationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type PilotAccessReportCreateManyAirportInput = {
-  id?: number
-  poiId?: number | null
-  mode: $Enums.AccessMode
-  status: $Enums.AvailabilityStatus
-  confidence?: $Enums.ConfidenceLevel | null
-  note?: string | null
-  happenedAt?: Date | string | null
-  moderationStatus?: $Enums.ModerationStatus
-  createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type PilotAccessReportUncheckedUpdateManyWithoutAirportInput = {

@@ -69,6 +69,49 @@ export function needsTravelMetricsRefresh(lastCalculatedAt, options = {}) {
   return ageMs >= maxAgeDays * 24 * 60 * 60 * 1000;
 }
 
+// Airports due for a POI refresh, highest priority first, optionally capped.
+// Never-synced airports (no nextPoiSyncAt) are always due.
+export function filterDueAirports(airports, options = {}) {
+  const { now = new Date(), limit } = options;
+
+  const due = sortAirportsForSync(airports).filter((airport) => {
+    if (!airport.nextPoiSyncAt) return true;
+    return new Date(airport.nextPoiSyncAt).getTime() <= now.getTime();
+  });
+
+  return limit ? due.slice(0, Math.max(1, limit)) : due;
+}
+
+// Normalize a POI name for cross-source matching (Gemini recommendation text
+// vs. Google Places display names): lowercase, fold accents, drop punctuation
+// and a leading article.
+export function normalizePoiName(name) {
+  return (name ?? "")
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/['\u2019]/g, "") // "Sally's" -> "sallys", not "sally s"
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^the /, "");
+}
+
+// Same place if the normalized names are equal, or one contains the other
+// ("Sallys Cafe" vs "Sallys Cafe and Bakery"). The 4-char floor keeps short
+// generic tokens ("cafe", "bar") from matching everything.
+export function poiNamesMatch(a, b) {
+  const nameA = normalizePoiName(a);
+  const nameB = normalizePoiName(b);
+  if (!nameA || !nameB) return false;
+  if (nameA === nameB) return true;
+
+  const [shorter, longer] =
+    nameA.length <= nameB.length ? [nameA, nameB] : [nameB, nameA];
+  return shorter.length >= 4 && longer.includes(shorter);
+}
+
 export function sortAirportsForSync(airports) {
   return [...airports].sort((left, right) => {
     // 1. Regional priority (NorCal > West Coast > Other)

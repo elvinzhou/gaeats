@@ -1,9 +1,9 @@
-name: POI Sync
+name: POI Sync (Places fallback)
 
+# Manual-only since the Gemini POI recommendations pipeline
+# (poi-recommendations-submit.yml) took over the daily schedule. Use this for
+# one-off Places-first syncs, e.g. seeding a specific airport.
 on:
-  schedule:
-    # Daily at 03:00 UTC
-    - cron: "0 3 * * *"
   workflow_dispatch:
     inputs:
       type:
