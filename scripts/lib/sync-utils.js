@@ -29,19 +29,44 @@ export function normalizePoiType(kind) {
 }
 
 export function chooseNextPoiSyncAt(options = {}) {
-  const {
-    now = new Date(),
-    airportCount = 1,
-    desiredCycleDays = 30,
-    minDays = 1,
-  } = options;
-
-  const dailyBatchSize = Math.max(1, Math.ceil(airportCount / desiredCycleDays));
-  const spacingDays = Math.max(minDays, Math.floor(desiredCycleDays / dailyBatchSize));
+  const { now = new Date(), desiredCycleDays = 30 } = options;
 
   const next = new Date(now);
-  next.setUTCDate(next.getUTCDate() + spacingDays);
+  next.setUTCDate(next.getUTCDate() + desiredCycleDays);
   return next;
+}
+
+// Straight-line cutoffs (meters) beyond which a mode can never beat the
+// preferred-mode thresholds in sync-google-pois.js (20-min walk, 15-min bike),
+// so requesting it from the Distance Matrix API would be a wasted billed
+// element. Route distance is always >= straight-line distance, and the cutoffs
+// include slack: 2.5 km straight-line is already a ~30-min walk at 5 km/h.
+// Transit is intentionally absent — GA airports essentially never have transit
+// that beats walking/biking for POIs within the search radius, and every
+// no-route response is still billed.
+const TRAVEL_MODE_MAX_STRAIGHT_LINE_METERS = {
+  walking: 2500,
+  bicycling: 4000,
+  driving: Infinity,
+};
+
+export function chooseTravelModes(straightLineDistanceMeters) {
+  const distance = Number.isFinite(straightLineDistanceMeters)
+    ? straightLineDistanceMeters
+    : Infinity;
+
+  return Object.entries(TRAVEL_MODE_MAX_STRAIGHT_LINE_METERS)
+    .filter(([, maxMeters]) => distance <= maxMeters)
+    .map(([mode]) => mode);
+}
+
+export function needsTravelMetricsRefresh(lastCalculatedAt, options = {}) {
+  const { now = new Date(), maxAgeDays = 365 } = options;
+
+  if (!lastCalculatedAt) return true;
+
+  const ageMs = now.getTime() - new Date(lastCalculatedAt).getTime();
+  return ageMs >= maxAgeDays * 24 * 60 * 60 * 1000;
 }
 
 export function sortAirportsForSync(airports) {

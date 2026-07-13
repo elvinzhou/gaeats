@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   calculateDistanceMeters,
   chooseNextPoiSyncAt,
+  chooseTravelModes,
   derivePoiCategory,
   derivePoiSubcategory,
+  needsTravelMetricsRefresh,
   normalizePoiType,
   sortAirportsForSync,
 } from "./sync-utils.js";
@@ -34,14 +36,46 @@ describe("sync-utils", () => {
     expect(normalizePoiType("anything-else")).toBe("RESTAURANT");
   });
 
-  it("chooses a future sync date", () => {
+  it("schedules the next sync a full cycle out", () => {
     const next = chooseNextPoiSyncAt({
       now: new Date("2026-03-09T00:00:00.000Z"),
-      airportCount: 90,
-      desiredCycleDays: 30,
+      desiredCycleDays: 90,
     });
 
-    expect(next.toISOString()).toBe("2026-03-19T00:00:00.000Z");
+    expect(next.toISOString()).toBe("2026-06-07T00:00:00.000Z");
+  });
+
+  it("defaults to a 30-day cycle", () => {
+    const next = chooseNextPoiSyncAt({
+      now: new Date("2026-03-09T00:00:00.000Z"),
+    });
+
+    expect(next.toISOString()).toBe("2026-04-08T00:00:00.000Z");
+  });
+
+  it("gates travel modes by straight-line distance", () => {
+    expect(chooseTravelModes(500)).toEqual(["walking", "bicycling", "driving"]);
+    expect(chooseTravelModes(3000)).toEqual(["bicycling", "driving"]);
+    expect(chooseTravelModes(4500)).toEqual(["driving"]);
+    // Unknown distance falls back to driving only
+    expect(chooseTravelModes(undefined)).toEqual(["driving"]);
+  });
+
+  it("never requests transit", () => {
+    expect(chooseTravelModes(100)).not.toContain("transit");
+  });
+
+  it("refreshes travel metrics only when missing or stale", () => {
+    const now = new Date("2026-03-09T00:00:00.000Z");
+
+    expect(needsTravelMetricsRefresh(null, { now })).toBe(true);
+    expect(needsTravelMetricsRefresh(undefined, { now })).toBe(true);
+    expect(
+      needsTravelMetricsRefresh(new Date("2026-01-01T00:00:00.000Z"), { now })
+    ).toBe(false);
+    expect(
+      needsTravelMetricsRefresh(new Date("2024-03-01T00:00:00.000Z"), { now })
+    ).toBe(true);
   });
 
   it("sorts airports by due time then priority", () => {

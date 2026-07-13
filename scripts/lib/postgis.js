@@ -8,6 +8,8 @@ export async function listAirportsForPoiSync(prisma, airportCode) {
         state,
         "nextPoiSyncAt",
         "syncPriority",
+        "rampLatitude",
+        "rampLongitude",
         ST_Y(location::geometry) as latitude,
         ST_X(location::geometry) as longitude
       FROM "airports"
@@ -29,6 +31,8 @@ export async function listAirportsForPoiSync(prisma, airportCode) {
       state,
       "nextPoiSyncAt",
       "syncPriority",
+      "rampLatitude",
+      "rampLongitude",
       ST_Y(location::geometry) as latitude,
       ST_X(location::geometry) as longitude,
       CASE

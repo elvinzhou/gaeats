@@ -10,7 +10,6 @@ import {
   mapNasrCsvRecord,
   parseCsvRows,
 } from "./lib/faa-utils.js";
-import { chooseNextPoiSyncAt } from "./lib/sync-utils.js";
 
 const args = new Set(process.argv.slice(2));
 
@@ -61,10 +60,9 @@ try {
     throw new Error("No valid FAA CSV airport rows were parsed.");
   }
 
-  const initialNextSyncAt = chooseNextPoiSyncAt({
-    airportCount: records.length,
-    desiredCycleDays: 30,
-  });
+  // Newly imported airports are due for their first POI sync immediately;
+  // the sync's daily limit and priority sort control actual throughput.
+  const initialNextSyncAt = new Date();
 
   let imported = 0;
 

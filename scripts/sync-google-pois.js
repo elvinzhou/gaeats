@@ -7,8 +7,10 @@ import {
 import {
   calculateDistanceMeters,
   chooseNextPoiSyncAt,
+  chooseTravelModes,
   derivePoiCategory,
   derivePoiSubcategory,
+  needsTravelMetricsRefresh,
   normalizePoiType,
   sortAirportsForSync,
 } from "./lib/sync-utils.js";
@@ -100,10 +102,7 @@ try {
           data: {
             lastPoiSyncAt: new Date(),
             syncPriority: Math.min((airport.syncPriority ?? 100) + 50, 1000),
-            nextPoiSyncAt: chooseNextPoiSyncAt({
-              airportCount: airports.length,
-              desiredCycleDays: 365,
-            }),
+            nextPoiSyncAt: chooseNextPoiSyncAt({ desiredCycleDays: 365 }),
           },
         });
       }
@@ -184,10 +183,16 @@ try {
         },
       });
 
-      // Only calculate real travel times for the top 5.
+      // Only calculate real travel times for the top 5, and only when the
+      // stored metrics are missing or stale — ramp-to-POI travel times are
+      // effectively static, so re-buying them every sync cycle is wasted
+      // Distance Matrix spend.
       // Use ramp/FBO coordinates when available — they're a more accurate
       // departure point than the FAA airport reference point (ARP).
-      if (i < MAX_TRAVEL_TIME_POIS_PER_AIRPORT) {
+      if (
+        i < MAX_TRAVEL_TIME_POIS_PER_AIRPORT &&
+        needsTravelMetricsRefresh(airportPoi.lastCalculatedAt)
+      ) {
         const travelOrigin = (airport.rampLatitude != null && airport.rampLongitude != null)
           ? { latitude: Number(airport.rampLatitude), longitude: Number(airport.rampLongitude) }
           : { latitude: Number(airport.latitude), longitude: Number(airport.longitude) };
@@ -198,6 +203,7 @@ try {
             airportPoiId: airportPoi.id,
             origin: travelOrigin,
             destination: { latitude, longitude },
+            straightLineDistanceMeters: distanceMeters,
           })
         );
       }
@@ -211,10 +217,7 @@ try {
         where: { id: airport.id },
         data: {
           lastPoiSyncAt: new Date(),
-          nextPoiSyncAt: chooseNextPoiSyncAt({
-            airportCount: airports.length,
-            desiredCycleDays: 90, // 3 month cycle
-          }),
+          nextPoiSyncAt: chooseNextPoiSyncAt({ desiredCycleDays: 90 }),
         },
       });
     }
@@ -229,7 +232,9 @@ try {
 }
 
 async function updateAirportPoiMetrics(options) {
-  const modes = ["walking", "bicycling", "transit", "driving"];
+  // Skip modes that can't win at this distance (see chooseTravelModes) —
+  // each mode is a separately billed Distance Matrix element.
+  const modes = chooseTravelModes(options.straightLineDistanceMeters);
   const metrics = {
     walkingMinutes: null,
     bikingMinutes: null,
@@ -254,7 +259,6 @@ async function updateAirportPoiMetrics(options) {
       const minutes = Math.ceil(result.durationValue / 60);
       if (mode === "walking") metrics.walkingMinutes = minutes;
       if (mode === "bicycling") metrics.bikingMinutes = minutes;
-      if (mode === "transit") metrics.transitMinutes = minutes;
       if (mode === "driving") metrics.drivingMinutes = minutes;
     }
   });
@@ -268,8 +272,6 @@ async function updateAirportPoiMetrics(options) {
     preferredMode = "WALKING";
   } else if (metrics.bikingMinutes && metrics.bikingMinutes <= 15) {
     preferredMode = "BIKING";
-  } else if (metrics.transitMinutes && metrics.transitMinutes <= 30) {
-    preferredMode = "TRANSIT";
   } else if (metrics.drivingMinutes) {
     preferredMode = "DRIVING";
     needsRideshare = true; // Default assumption for airport-to-POI
