@@ -19,10 +19,12 @@ export async function listAirportsForPoiSync(prisma, airportCode) {
 
   // Prioritize NorCal (Bay Area) first, then West Coast states (CA, OR, WA).
   // Skip non-AIRPORT facility types — heliports, seaplane bases, gliderports,
-  // etc. have no nearby restaurants worth indexing. NULL means pre-migration
-  // rows where the type was not yet recorded; include them as a safe fallback.
-  // Also restrict to airports with transient storage (hangar or tie-down), or
-  // those that haven't been re-imported with CSV data yet (IS NULL fallback).
+  // etc. have no nearby restaurants worth indexing. Only airports that offer
+  // transient parking (hangar or tie-down per the FAA record) get POI data:
+  // without somewhere to park, nearby POIs are useless to a visiting pilot,
+  // and every synced airport costs Places/Distance Matrix quota. Rows not yet
+  // re-imported with FAA CSV data (NULL flags) stay excluded until an import
+  // confirms their storage options; a manual --airport=CODE run bypasses this.
   return prisma.$queryRaw`
     SELECT
       id,
@@ -41,8 +43,8 @@ export async function listAirportsForPoiSync(prisma, airportCode) {
         ELSE 3
       END as "regionPriority"
     FROM "airports"
-    WHERE ("facilityType" = 'AIRPORT' OR "facilityType" IS NULL)
-      AND ("transientStorageHangar" = true OR "transientStorageTiedown" = true OR "facilityType" IS NULL)
+    WHERE "facilityType" = 'AIRPORT'
+      AND ("transientStorageHangar" = true OR "transientStorageTiedown" = true)
     ORDER BY "regionPriority" ASC, "syncPriority" ASC
   `;
 }

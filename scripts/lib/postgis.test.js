@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { upsertFaaAirportWithLocation } from "./postgis.js";
+import { listAirportsForPoiSync, upsertFaaAirportWithLocation } from "./postgis.js";
 
 const base = {
   code: "PANC",
@@ -59,5 +59,29 @@ describe("upsertFaaAirportWithLocation", () => {
     expect(prisma.$executeRaw).toHaveBeenCalledTimes(1);
     const sql = sqlOf(prisma.$executeRaw.mock.calls[0]);
     expect(sql).toMatch(/UPDATE "airports" SET location = ST_GeomFromText/);
+  });
+});
+
+describe("listAirportsForPoiSync", () => {
+  it("only lists airports that offer transient parking", async () => {
+    const prisma = { $queryRaw: vi.fn().mockResolvedValue([]) };
+    await listAirportsForPoiSync(prisma);
+
+    const sql = sqlOf(prisma.$queryRaw.mock.calls[0]);
+    expect(sql).toMatch(/"facilityType" = 'AIRPORT'/);
+    expect(sql).toMatch(
+      /"transientStorageHangar" = true OR "transientStorageTiedown" = true/
+    );
+    // No NULL escape hatch: rows without FAA storage data must not be synced.
+    expect(sql).not.toMatch(/"facilityType" IS NULL/);
+  });
+
+  it("selects ramp coordinates so travel times originate from the ramp", async () => {
+    const prisma = { $queryRaw: vi.fn().mockResolvedValue([]) };
+    await listAirportsForPoiSync(prisma);
+
+    const sql = sqlOf(prisma.$queryRaw.mock.calls[0]);
+    expect(sql).toMatch(/"rampLatitude"/);
+    expect(sql).toMatch(/"rampLongitude"/);
   });
 });
